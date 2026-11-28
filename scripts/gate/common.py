@@ -29,7 +29,7 @@ GNN_PIN = ROOT / ".github" / "gnn-pin.json"
 # Python ranges are read from the pinned GNN package's metadata at install time;
 # this is the range its ``requires-python`` declares, quoted so the failure is
 # actionable instead of a bare pip error.
-GNN_PYTHON_RANGE = ">=3.11,<3.15"
+GNN_PYTHON_RANGE = ">=3.12,<3.15"
 
 
 class GateError(SystemExit):

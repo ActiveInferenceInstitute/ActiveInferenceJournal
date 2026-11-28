@@ -11,8 +11,8 @@ It reads [`.github/gnn-pin.json`](gnn-pin.json), schema `gnn-importer-pin/v1`:
 | Field | Value |
 | --- | --- |
 | `repository` | `ActiveInferenceInstitute/Generalized_Notation_Notation` |
-| `tag` | `v5.1.0` |
-| `revision` | `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf` |
+| `tag` | `v5.2.0` |
+| `revision` | `4a7cccce6d4d7cb483f00323ec5cdd79300f3464` |
 
 The arm asserts the pin's fields, installs the package from that exact revision
 into an isolated environment, and fails unless the imported `gnn.__version__`
@@ -21,7 +21,7 @@ equals the tag without its leading `v` **and** the installed distribution's
 cached per repository, revision and interpreter, so a revision bump rebuilds it;
 a version-only check would have passed a stale build, because the version string
 does not change when only the revision does. The pinned package declares
-`requires-python >=3.11,<3.15`.
+`requires-python >=3.12,<3.15`.
 
 ## What it parses
 

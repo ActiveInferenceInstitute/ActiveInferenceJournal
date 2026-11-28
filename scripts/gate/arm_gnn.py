@@ -34,11 +34,11 @@ def version(exe: str) -> tuple[int, int]:
 
 
 def supported(exe: str) -> bool:
-    return (3, 11) <= version(exe) < (3, 15)
+    return (3, 12) <= version(exe) < (3, 15)
 
 
 def interpreter() -> str:
-    candidates = [os.environ.get("GATE_PYTHON", ""), sys.executable, "python3.12", "python3.11"]
+    candidates = [os.environ.get("GATE_PYTHON", ""), sys.executable, "python3.12", "python3.13", "python3.14"]
     for candidate in candidates:
         if not candidate:
             continue
