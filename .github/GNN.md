@@ -11,8 +11,8 @@ It reads [`.github/gnn-pin.json`](gnn-pin.json), schema `gnn-importer-pin/v1`:
 | Field | Value |
 | --- | --- |
 | `repository` | `ActiveInferenceInstitute/Generalized_Notation_Notation` |
-| `tag` | `v5.2.0` |
-| `revision` | `4a7cccce6d4d7cb483f00323ec5cdd79300f3464` |
+| `tag` | `v5.2.1` |
+| `revision` | `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca` |
 
 The arm asserts the pin's fields, installs the package from that exact revision
 into an isolated environment, and fails unless the imported `gnn.__version__`
