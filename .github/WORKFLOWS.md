@@ -8,7 +8,7 @@ conformance record, and Dependabot settings. The workflows are described in
 
 | File | Purpose |
 | --- | --- |
-| [`workflows/journal-integrity.yml`](workflows/journal-integrity.yml) | Release gate: runs the `lint`, `docs`, `fast` and `full` arms of `./run.sh` (also callable via `workflow_call`). |
+| [`workflows/journal-integrity.yml`](workflows/journal-integrity.yml) | Runs the `lint`, `docs`, `identity`, and `full` arms of `./run.sh`. The `full` arm includes the `fast` checks. Also callable via `workflow_call`. |
 | [`workflows/gnn-conformance.yml`](workflows/gnn-conformance.yml) | Job `gnn-conformance`, display name `gnn conformance (pinned)`: runs `./run.sh gnn`. Separate from the deploy path because it installs a package from git. |
 | [`workflows/deploy-pages.yml`](workflows/deploy-pages.yml) | Runs the integrity gate, then builds and deploys the static Pages bundle with the pinned Journal-Utilities builder and smoke-tests the deployed URLs. |
 | [`workflows/weekly-ingest.yml`](workflows/weekly-ingest.yml) | Dispatch-only draft: secret-free channel enumeration, new-video delta, scaffold preview and reconciliation report. |

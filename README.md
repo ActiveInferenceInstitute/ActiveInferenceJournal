@@ -100,7 +100,7 @@ an appropriate runtime. Run Journal-Utilities directly when changing the generat
 ```
 
 ```bash
-cd ../Journal-Utilities
+cd ../Journal_Utilities
 uv run python scripts/enrich_metadata.py --journal ../ActiveInferenceJournal --apply
 uv run python scripts/generate_journal_indexes.py --journal ../ActiveInferenceJournal
 uv run python run.py journal-check   # read-only integrity gate

@@ -65,9 +65,9 @@ separately admitted real measurement refresh.
 
 | Workflow | File | Trigger | Purpose |
 | --- | --- | --- | --- |
-| Validate journal integrity | [`journal-integrity.yml`](../.github/workflows/journal-integrity.yml) | `push`, `pull_request`, `workflow_call` | `lint`, `docs`, `identity`, `fast`, `full` against the pinned Journal-Utilities; GNN is separate. |
+| Validate journal integrity | [`journal-integrity.yml`](../.github/workflows/journal-integrity.yml) | `push`, `pull_request`, `workflow_call` | `lint`, `docs`, `identity`, and `full` against the pinned Journal-Utilities; `full` includes the `fast` checks. |
 | GNN conformance | [`gnn-conformance.yml`](../.github/workflows/gnn-conformance.yml) | `push`, `pull_request` | The `gnn-conformance` job, display name `gnn conformance (pinned)`: `./run.sh gnn`. |
-| Deploy GitHub Pages | [`deploy-pages.yml`](../.github/workflows/deploy-pages.yml) | `push` to `main` touching `data/**` or `INDEX.json`; `workflow_dispatch` | Runs the integrity gate, then builds and deploys the static site bundle. |
+| Deploy GitHub Pages | [`deploy-pages.yml`](../.github/workflows/deploy-pages.yml) | `push` to `main` touching `data/**`, `INDEX.json`, or `.github/workflows/deploy-pages.yml`; `workflow_dispatch` | Runs the integrity gate, then builds and deploys the static site bundle. |
 | Weekly ingest | [`weekly-ingest.yml`](../.github/workflows/weekly-ingest.yml) | `workflow_dispatch` only (draft) | Secret-free channel enumeration, new-video delta, scaffold preview, reconciliation report. |
 
 ### Why GNN conformance is a separate workflow
@@ -82,7 +82,7 @@ name (`gnn conformance (pinned)`) are unchanged; only its workflow file moved.
 ### Validate journal integrity
 
 The `validate` job checks out the journal and the pinned Journal-Utilities
-revision, then runs lint, docs, identity, fast and full. The steps formerly inline
+revision, then runs lint, docs, identity, and full. The steps formerly inline
 heredocs in the workflow are now `scripts/gate/arm_manifest.py` and the
 `fast`/`full` arms, so the locally reproduced command and the CI command are
 literally the same file.
@@ -115,8 +115,9 @@ the run unless it was triggered by `workflow_dispatch`. It is secret-free by
 design - channel enumeration and new-video resolution run on `yt-dlp`, so no API
 key is configured. It enumerates the channel, prints dry-run scaffold previews,
 and uploads an ingest worklist, a channel manifest and a reconciliation report as
-artifacts. Add a `schedule:` only after reviewing Journal-Utilities
-`docs/m3-ingest.md` and removing the guard.
+artifacts. Add a `schedule:` only after reviewing the
+[Journal-Utilities ingest guide](https://github.com/ActiveInferenceInstitute/Journal_Utilities/blob/main/docs/pipeline/m3-ingest.md)
+and removing the guard.
 
 For the self-hosted Data API inventory and public backlog review, use the
 [YouTube handoff](youtube/HANDOFF.md#review-the-public-ingest-backlog).
