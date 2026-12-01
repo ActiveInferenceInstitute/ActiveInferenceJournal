@@ -131,6 +131,10 @@ YouTube-caption text; original captions always remain under `captions/`.
 Private/unlisted videos are not transcribed. See [`docs/SCHEMA.md`](docs/SCHEMA.md)
 ("Transcripts — raw vs derived").
 
+## License
+
+Transcripts, metadata, captions, and translations in this repository are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE), the Active Inference Institute's standard license for open materials. Please credit the Active Inference Institute when reusing them.
+
 ## InstituteOS sidecar
 
 This repository carries a committed [`.aii/`](.aii/README.md) sidecar with curated
