@@ -12,7 +12,7 @@ YouTube (@ActiveInference)
         ├─ transcripts (yt-dlp captions, cookie-free)
         └─ local Whisper (mlx-whisper) for caption-less videos
   └─ scripts/refactor_journal.py   → this repo's per-item v2 schema, namespaced layout,
-                                      audio split to the `audio` branch
+                                      audio split off (→ `audio-64k` release)
   └─ scripts/enrich_metadata.py    → Coda/session/manifest enrichment of metadata.json
   └─ scripts/generate_journal_indexes.py
                                    → INDEX.json/INDEX.md derived from metadata.json
@@ -67,8 +67,9 @@ channel manifest; `upload_date` is enriched where available.
 
 ## Audio
 
-Audio is kept off `main`. The `audio` branch mirrors `main` and adds
-`<item>/audio/<name>.64k.m4a` (re-encoded to 64 kbps via ffmpeg).
+Audio is kept off `main`. The 64 kbps files (re-encoded via ffmpeg) are assets of the
+`audio-64k` GitHub release, listed in `data/audio-manifest.tsv`; `scripts/fetch_audio.sh` places
+them at `<item>/audio/<name>.64k.m4a`. New audio: upload it to that release and add a manifest row.
 
 ## Security note
 
