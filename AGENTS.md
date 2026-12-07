@@ -22,7 +22,7 @@ curated materials from the Active Inference Institute video library. Read
   `INDEX.*`); hand edits are overwritten on the next run.
 - **Per-item schema is fixed** — see [`docs/SCHEMA.md`](docs/SCHEMA.md). Keep `metadata.json`
   the single source of truth per item.
-- **Audio is off `main`** — it lives on the `audio` branch only. Never commit `*.m4a`/audio
+- **Audio is off `main`** — it lives on the `audio-64k` GitHub release (`data/audio-manifest.tsv`, `scripts/fetch_audio.sh`). Never commit `*.m4a`/audio
   to `main`.
 - **Never commit credentials** (cookies, tokens). See the security note in `docs/PIPELINE.md`.
 - Completeness invariant: every non-duplicate channel video is a part in exactly one

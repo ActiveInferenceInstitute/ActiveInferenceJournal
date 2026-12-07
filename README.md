@@ -15,7 +15,7 @@ Tooling: https://github.com/ActiveInferenceInstitute/Journal_Utilities
 
 - [Status](#status)
 - [Layout](#layout)
-- [Branches](#branches)
+- [Branches and audio](#branches-and-audio)
 - [Using this repository](#using-this-repository)
 - [Documentation](#documentation)
 - [Provenance](#provenance)
@@ -43,7 +43,7 @@ channel ingest run from a Journal-Utilities checkout (see
   exact-commit snapshot. A sibling working tree is not required as executable
   source; the static-site workflow uses its separately pinned producer checkout.
 - **Needs network:** the weekly ingest workflow (YouTube enumeration via `yt-dlp`).
-- **Not on `main`:** audio — check out the `audio` branch for the 64 kbps media.
+- **Not on `main`:** audio — the 64 kbps media are files on the [`audio-64k`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/audio-64k) release; `scripts/fetch_audio.sh` puts them in place.
 
 ## Layout
 
@@ -70,11 +70,13 @@ both indexed video records and unique video IDs. Coverage is assessed against th
 supplied manifest, not guaranteed against the live channel. Indexed videos without
 a more specific series live under `Other/`.
 
-## Branches
+## Branches and audio
 
-- **`main`** — everything above, **without audio** (lightweight to clone).
-- **`audio`** — `main` + `<item>/audio/<name>.64k.m4a` (audio re-encoded to 64 kbps).
-  `git checkout audio` to get the media.
+- **`main`** is the only branch: everything above, **without audio** (lightweight to clone).
+- **Audio** (77 files, about 806 MB, re-encoded to 64 kbps) is attached to the [`audio-64k`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/audio-64k) release.
+  `scripts/fetch_audio.sh` downloads it into `<item>/audio/<name>.64k.m4a` (gitignored) and checks
+  each file against `data/audio-manifest.tsv` (asset, bytes, SHA-256, path).
+  Pass a pattern to fetch part of it, e.g. `scripts/fetch_audio.sh BookStream_001`.
 
 ## Using this repository
 
@@ -82,7 +84,7 @@ Clone it (add `--depth 1` for a lightweight copy):
 
 ```bash
 git clone https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal.git
-git clone --branch audio https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal.git  # with media
+cd ActiveInferenceJournal && scripts/fetch_audio.sh  # optional: add the audio (about 806 MB)
 ```
 
 Browse or consume the content offline: start from [`INDEX.json`](INDEX.json) (machine)

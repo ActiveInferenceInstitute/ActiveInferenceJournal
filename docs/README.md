@@ -43,8 +43,8 @@ materials from the Active Inference Institute video library.
 
 ## Branches
 
-- `main` — content without audio (lightweight).
-- `audio` — `main` + `<item>/audio/<name>.64k.m4a` (64 kbps media), same layout.
+- `main` — the only branch: content without audio (lightweight).
+- Audio — `<item>/audio/<name>.64k.m4a` (64 kbps) on the `audio-64k` release; `../scripts/fetch_audio.sh`.
 
 See also: [`OPERATIONS.md`](OPERATIONS.md) — CI workflows and local validation;
 [`m4-site-spec.md`](site/m4-site-spec.md) — spec for the M4 static per-item pages +

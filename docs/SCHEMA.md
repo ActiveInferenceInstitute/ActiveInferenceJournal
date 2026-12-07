@@ -25,7 +25,7 @@ two disagree, the schema is right and this page is stale.
   assets/
     images/  html/  prose/  appendices/  bibliography/  csv/   # curated content, by type;
                                                                 # csv/ = legacy AssemblyAI sentence exports
-  # audio/ is NOT on main (gitignored). The `audio` branch carries audio/<video_id>.64k.m4a
+  # audio/ is NOT on main (gitignored): audio-64k release assets, see data/audio-manifest.tsv
 ```
 
 ### `metadata.json`
@@ -180,7 +180,7 @@ placeholders were dropped, `Metadata/<item>.json` became `metadata.json` parts,
 `*.simple.txt` became `transcript.txt`, `Captions/`/`Translations/` became
 `captions/`/`translations/` (translations preserved verbatim), curated folders
 moved under `assets/` by type, and `Audio/*.m4a` moved to the `audio` branch as
-`audio/<video_id>.64k.m4a`. The converter's `--dry-run` reported every unmapped
+`audio/<video_id>.64k.m4a` (that branch has since been replaced by the `audio-64k` release). The converter's `--dry-run` reported every unmapped
 source file before any in-place apply. See
 [Journal-Utilities `docs/operations/REFACTOR_READINESS.md`](https://github.com/ActiveInferenceInstitute/Journal_Utilities/blob/main/docs/operations/REFACTOR_READINESS.md).
 
