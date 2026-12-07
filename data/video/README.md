@@ -6,4 +6,4 @@ items following the per-item schema in [`../../docs/SCHEMA.md`](../../docs/SCHEM
 - [`activeinferenceinstitute/`](activeinferenceinstitute/) — the Active Inference Institute channel.
 
 Other channels would be added as sibling folders (`data/video/<channel-slug>/`). See
-[`../../docs/ORGANIZATION.md`](../../docs/ORGANIZATION.md).
+[`../../docs/reference/ORGANIZATION.md`](../../docs/reference/ORGANIZATION.md).
