@@ -26,9 +26,9 @@ Tooling: https://github.com/ActiveInferenceInstitute/Journal_Utilities
 The coverage target is that every non-duplicate video in the supplied channel
 manifest belongs to exactly one canonical item. Validation uses the pinned
 Journal-Utilities manifest; it does not enumerate the live channel or establish
-current hosted CI status. Billing-lock failures were recorded on 2026-11-12
-(see [`TO-DO.md`](TO-DO.md)); those dated receipts do not establish today's hosted
-availability or results. The repository is **generated**: the per-item `metadata.json` core
+current hosted CI status. Hosted GitHub Actions is currently unavailable for
+the organization (billing lock, first recorded 2026-11-12; see [`TO-DO.md`](TO-DO.md)),
+so the local release gate `./run.sh all` is the evidence for a merge. The repository is **generated**: the per-item `metadata.json` core
 keys, `transcript.*`, `captions/`, `translations/`, `INDEX.json`/`INDEX.md` and the
 item/series `README.md` files are produced by
 [Journal-Utilities](https://github.com/ActiveInferenceInstitute/Journal_Utilities) and
