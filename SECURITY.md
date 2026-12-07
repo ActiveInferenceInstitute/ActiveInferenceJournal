@@ -12,7 +12,7 @@ but the repository has a hard rule about credentials — see the security note i
   cookie-free by design; a historical `cookies.txt` leak in Journal-Utilities was
   purged and is a permanent cautionary note in the pipeline docs.
 - **No audio on `main`.** Audio files (`*.m4a`, `*.mp3`, `*.wav`) live on the
-  `audio` branch only.
+  `audio-64k` GitHub release only.
 - **No machine-internal paths.** Content must not embed absolute local filesystem
   paths from contributors' machines.
 

@@ -151,7 +151,9 @@ hosted-CI or live-channel acceptance.
 
 ## Branch model
 
-- `main` - content without audio.
-- `audio` - `main` plus `<item>/audio/<name>.64k.m4a` (64 kbps), same layout.
+- `main` (the only branch) - content without audio.
+- Audio: `<item>/audio/<name>.64k.m4a` (64 kbps) are assets of the `audio-64k` GitHub release,
+  listed with checksums in `data/audio-manifest.tsv`; `scripts/fetch_audio.sh` restores them.
 
-Audio is never committed to `main`; the integrity gate enforces this.
+Audio is never committed to `main` (`.gitignore` excludes `audio/` and `*.m4a`). To add or replace
+audio, upload the file to the `audio-64k` release and add its row to `data/audio-manifest.tsv`.

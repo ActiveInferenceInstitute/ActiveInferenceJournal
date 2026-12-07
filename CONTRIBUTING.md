@@ -25,7 +25,7 @@ repository.
 
 ## Rules
 
-- **No audio on `main`.** Audio lives on the `audio` branch only (`<item>/audio/*.64k.m4a`).
+- **No audio on `main`.** Audio lives on the `audio-64k` GitHub release (`data/audio-manifest.tsv`).
   Never commit `*.m4a`/audio to `main`.
 - **No credentials.** Never commit cookies, tokens, or keys. See the security note in
   [`docs/PIPELINE.md`](docs/PIPELINE.md).
