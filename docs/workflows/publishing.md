@@ -48,7 +48,7 @@ Two of those arms are admitted red and must stay named as such: Research-Discove
 
 On 2026-11-12 all nine repositories carried the same `v5.0.3` pin at
 `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`. The lead pin now names
-`v5.3.0` at `8db7dab691a9707854f7aa9622b3e2c269383332`. The digest
+`v6.0.0` at `574a43ed25670d52e1e6c0a8418ab25cb2f47041`. The digest
 below identifies its exact bytes. Each member advances in its own change
 by taking those bytes and the associated digest from the accepted lead
 revision, then running its local source and GNN conformance gates.
@@ -148,7 +148,7 @@ identity.py  a7258f6a92e95437091332de222066f4bdf89f78df16dc82867f29d751654100
 identity_selftest.py  8021a807d62ece306e4076ca5b418f6c11356967f553f749f80eb0be3f1577cf
 arm_docs.py  fdab3423cc0ef72f38f7f1e3037d7f71a74aa81f25a10b1adf006c73c3b816b2
 docs_selftest.py  2d5c7b24f22ad78dbd0d3d799d790909b5e519968a820f7e02756f5ad396f5d8
-gnn-pin.json  874277cb2a2be9bf54aa897b334398f945500ce6009fd54964c03fd9c5da12ba
+gnn-pin.json  b9089b65987cd51fbe56c37a3bc38abf046e582f642c43e3b6d98f1dca937cc9
 ```
 
 A member verifies its own copy with the same module and the same rule:
