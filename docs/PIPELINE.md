@@ -71,6 +71,18 @@ Audio is kept off `main`. The 64 kbps files (re-encoded via ffmpeg) are assets o
 `audio-64k` GitHub release, listed in `data/audio-manifest.tsv`; `scripts/fetch_audio.sh` places
 them at `<item>/audio/<name>.64k.m4a`. New audio: upload it to that release and add a manifest row.
 
+## Raw layers
+
+The generator-owned raw layers are release assets too: immutable `transcript.json` (split across
+`raw-transcripts-v1` for files over 1 MiB and `2026-12-09` for the rest), `captions/**/*.srt` and
+`translations/**/*.srt`, and legacy `assets/csv/*.csv`. `main` tracks
+`data/raw-layers-<tag>.tsv` (member inventory) and `data/release-manifest-<tag>.tsv` (tarball
+digests). `scripts/fetch_release_assets.sh raw` restores them; `./run.sh full` verifies the
+inventory before the pinned generators read it. The generators themselves still treat the fetched
+files as their input, so a generation run must fetch first. `.simple.*` intermediates and
+hand-maintained siblings stay tracked; three newline-named caption SRTs also stay tracked because
+the TSV contract cannot encode them. See [`SCHEMA.md#where-raw-layers-live`](SCHEMA.md#where-raw-layers-live).
+
 ## Security note
 
 Never commit credentials. A `cookies.txt` once leaked Google session cookies into the

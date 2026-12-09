@@ -70,11 +70,16 @@ def cache_dir() -> Path:
     return root
 
 
-def run(label: str, command: list[str], cwd: Path | None = None) -> Step:
+def run(
+    label: str,
+    command: list[str],
+    cwd: Path | None = None,
+    env: dict[str, str] | None = None,
+) -> Step:
     """Run one command, echo its output, and fail the gate if it exits nonzero."""
     started = time.perf_counter()
     print(f"\n$ {' '.join(command)}", flush=True)
-    completed = subprocess.run(command, cwd=str(cwd or ROOT))
+    completed = subprocess.run(command, cwd=str(cwd or ROOT), env=env)
     seconds = time.perf_counter() - started
     print(f"gate: {label} -> exit {completed.returncode} in {seconds:.2f}s", flush=True)
     if completed.returncode != 0:

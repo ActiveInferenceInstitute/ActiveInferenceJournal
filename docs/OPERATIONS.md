@@ -145,6 +145,11 @@ screened with. Two notes about running it here:
   full and gnn, stopping at the first nonzero result. Its `--utilities PATH`
   goes only to full and `--cold` only to gnn. Direct fast/full `--utilities`,
   direct gnn `--cold` and bench `--cold` remain available.
+- `full` first verifies the raw-layer manifests. It then fetches the split-session
+  sources named by the pinned Journal-Utilities corpus release (`corpus-full-json-2026-12`)
+  that the repair check reads — 32 members, one bundle. The bundle is cached under
+  `$GATE_CACHE` (default `$TMPDIR/aij-gate`), so a cold run downloads about 152 MB once.
+  Fetch the Journal's own raw layers before `full`; `fast` does not need either.
 
 `lint`, `docs` and `identity` are offline subsets, not release, scientific,
 hosted-CI or live-channel acceptance.
@@ -163,3 +168,12 @@ more that no note links to are assets of the `curated-assets-v1` release, listed
 `data/release-manifest.tsv`; `scripts/fetch_release_assets.sh` restores them. `.gitignore` excludes
 new files of those kinds; an image a note links to is added with `git add -f`, anything else goes to
 a release with its manifest row.
+
+The generator-owned raw layers (`transcript.json`, `captions/**/*.srt`, `translations/**/*.srt`,
+legacy `assets/csv/*.csv`) are assets of the `raw-transcripts-v1` and `2026-12-09` releases, listed in
+`data/raw-layers-<tag>.tsv` plus `data/release-manifest-<tag>.tsv`.
+`scripts/fetch_release_assets.sh raw` restores and checks them; `./run.sh full` verifies the same
+inventory before the pinned generators read it. `.gitignore` excludes the release-listed kinds, and
+the repository never commits them. Three newline-named `captions/` SRTs cannot be written as TSV
+paths and stay tracked. See [`SCHEMA.md#where-raw-layers-live`](SCHEMA.md#where-raw-layers-live) for
+the layer table, counts and failure messages.

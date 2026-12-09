@@ -19,14 +19,15 @@ two disagree, the schema is right and this page is stale.
   metadata.json        # canonical record (see below) — single source of truth
   README.md            # generated human nav: title(s), date, links, contents
   transcript.txt       # derived text view ("## <video_id>" headers when multi-part)
-  transcript.json      # raw timestamped segments (array; part/session-tagged) — see "Transcripts"
-  captions/            # original-language *.srt
-  translations/        # translated *.srt (one per language) — preserved verbatim
+  transcript.json      # raw timestamped segments (array; part/session-tagged) — release-hosted
+  captions/            # original-language *.srt — release-hosted (youtube_captions.txt stays tracked)
+  translations/        # translated *.srt (one per language) — release-hosted, preserved verbatim
   assets/
     images/  html/  prose/  appendices/  bibliography/  csv/   # curated content, by type;
-                                                                # csv/ = legacy AssemblyAI sentence exports
+                                                                # csv/ = legacy AssemblyAI sentence exports (release-hosted)
   # audio/ is NOT on main (gitignored): audio-64k release assets, see data/audio-manifest.tsv
   # unlinked assets/images/*.png and assets/notes/*.json >= 100 KB: curated-assets-v1 release, see data/release-manifest.tsv
+  # raw layers: raw-transcripts-v1 and 2026-12-09 releases, see "Where raw layers live"
 ```
 
 ### `metadata.json`
@@ -80,6 +81,58 @@ Provenance is encoded by file shape — no metadata flag:
 | `parts[].speakers` non-empty | names mapped by a human |
 | `assets/csv/*.sentences.csv` (± AssemblyAI-shaped transcript.json) | legacy AssemblyAI diarization |
 | `transcript.txt` only | YouTube captions (not yet diarized) |
+
+## Where raw layers live
+
+The raw layers are generator-owned, immutable, and too large to keep in git. They are release
+assets; `main` tracks only the two manifests per release and the small or hand-maintained siblings.
+A shallow clone (`git clone --depth 1`) therefore stays small: it fetches only the tip tree, which
+no longer contains these files. History is not rewritten, so a full clone still carries the earlier
+blobs.
+
+| Layer | Files | Size | Release tag | Tracked manifest |
+| --- | ---: | ---: | --- | --- |
+| `transcript.json` over 1 MiB | 230 | 645 MB | `raw-transcripts-v1` | `data/raw-layers-raw-transcripts-v1.tsv` |
+| `transcript.json` up to 1 MiB | 214 | 150 MB | `2026-12-09` | `data/raw-layers-2026-12-09.tsv` |
+| `captions/**/*.srt` | 923 | 112 MB | `2026-12-09` | `data/raw-layers-2026-12-09.tsv` |
+| `translations/**/*.srt` | 3,136 | 527 MB | `2026-12-09` | `data/raw-layers-2026-12-09.tsv` |
+| `assets/csv/*.csv` | 1,712 | 224 MB | `2026-12-09` | `data/raw-layers-2026-12-09.tsv` |
+
+Each release also has `data/release-manifest-<tag>.tsv` (`asset  bytes  sha256  path` for the
+tarballs). `data/raw-layers-<tag>.tsv` is the member inventory and the layer → asset mapping
+(`layer  asset  bytes  sha256  path`); both are UTF-8 TSV with LF line endings. The manifests are
+the source of truth for counts and digests.
+
+Still tracked: `transcript.txt` (derived text), `captions/youtube_captions.txt` (captions that
+predate diarization), `metadata.json`, `README.md`, curated `assets/` siblings, and `.simple.*`
+intermediates. Three `captions/` SRTs whose generated names contain a newline cannot be encoded in
+the TSV contract byte-for-byte and therefore also stay tracked, along with the 25 legacy uppercase
+`Translations/` SRTs (curation backlog).
+
+```bash
+scripts/fetch_release_assets.sh raw                    # restore every raw layer (about 1.66 GB)
+scripts/fetch_release_assets.sh raw 'LiveStream_055'   # only paths matching this grep -E pattern
+python3 scripts/gate/raw_layers.py --journal .         # verify without downloading
+```
+
+The fetch reads every `data/release-manifest-<tag>.tsv`, downloads from
+`https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/download/<tag>/`,
+checks the tarball digest before extraction, then checks each member's size and SHA-256 before
+replacing a file. Files already present with the right digest are skipped; a `.part` download is
+never treated as restored.
+
+`./run.sh full` runs the verifier before the pinned generators. Missing or mismatched files fail
+with:
+
+```text
+raw layers: FAIL
+<tag>: N missing, M mismatched (<layer> ok/total, ...)
+restore them with: scripts/fetch_release_assets.sh raw
+```
+
+The fetch itself stops with `checksum mismatch: <asset>` (bundle), `checksum mismatch: <path>`
+(member), `bundle <asset> is missing member: <path>`, or `missing layer manifest for <release>` and
+never overwrites the existing file with unverified bytes.
 
 ## Enrichment fields (v2.1)
 
