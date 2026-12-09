@@ -46,6 +46,9 @@ materials from the Active Inference Institute video library.
 - `main` — the only branch: content without audio (lightweight).
 - Audio — `<item>/audio/<name>.64k.m4a` (64 kbps) on the `audio-64k` release; `../scripts/fetch_audio.sh`.
 - Curated frame captures and raw ASR dumps not linked from notes — `curated-assets-v1` release; `../scripts/fetch_release_assets.sh`.
+- Generator-owned raw layers (`transcript.json`, caption/translation `.srt`, legacy `assets/csv/*.csv`) —
+  `raw-transcripts-v1` and `2026-12-09` releases; `../scripts/fetch_release_assets.sh raw`. Layer table:
+  [`SCHEMA.md#where-raw-layers-live`](SCHEMA.md#where-raw-layers-live).
 
 See also: [`OPERATIONS.md`](OPERATIONS.md) — CI workflows and local validation;
 [`m4-site-spec.md`](site/m4-site-spec.md) — spec for the M4 static per-item pages +

@@ -25,6 +25,14 @@ curated materials from the Active Inference Institute video library. Read
 - **Audio is off `main`** — it lives on the `audio-64k` GitHub release (`data/audio-manifest.tsv`, `scripts/fetch_audio.sh`). Never commit `*.m4a`/audio
   to `main`. Frame captures and raw ASR dumps that no note links to go to the `curated-assets-v1`
   release (`data/release-manifest.tsv`, `scripts/fetch_release_assets.sh`), not to `main`.
+- **Generator-owned raw layers are off `main`** — `transcript.json`, `captions/**/*.srt`,
+  `translations/**/*.srt`, and legacy `assets/csv/*.csv` are release assets listed in
+  `data/raw-layers-*.tsv` and `data/release-manifest-*.tsv`. Never `git add` one; restore with
+  `scripts/fetch_release_assets.sh raw` and verify with `python3 scripts/gate/raw_layers.py --journal .`.
+  Three newline-named `captions/` SRTs cannot be represented in the TSV contract and stay tracked,
+  as do hand-maintained files (`transcript.txt`, `captions/youtube_captions.txt`, `metadata.json`,
+  notes), `.simple.*` intermediates, and the 25 legacy uppercase `Translations/` SRTs.
+  See [`README.md#raw-layers`](README.md#raw-layers).
 - **Never commit credentials** (cookies, tokens). See the security note in `docs/PIPELINE.md`.
 - Completeness invariant: every non-duplicate channel video is a part in exactly one
   canonical item; records with `duplicate_of` are deliberate secondary copies and are
