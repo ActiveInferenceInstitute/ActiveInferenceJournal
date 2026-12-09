@@ -86,8 +86,9 @@ Provenance is encoded by file shape — no metadata flag:
 
 The raw layers are generator-owned, immutable, and too large to keep in git. They are release
 assets; `main` tracks only the two manifests per release and the small or hand-maintained siblings.
-A shallow clone (`git clone --depth 1`) therefore stays small — the release bytes were never in
-the cloned commit.
+A shallow clone (`git clone --depth 1`) therefore stays small: it fetches only the tip tree, which
+no longer contains these files. History is not rewritten, so a full clone still carries the earlier
+blobs.
 
 | Layer | Files | Size | Release tag | Tracked manifest |
 | --- | ---: | ---: | --- | --- |

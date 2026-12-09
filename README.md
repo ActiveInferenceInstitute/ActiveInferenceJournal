@@ -116,8 +116,8 @@ inventory check first: missing or mismatched files fail with `raw layers: FAIL` 
 
 ## Using this repository
 
-Clone it (add `--depth 1` for a lightweight copy; release bytes are not in git history, so a shallow
-clone stays small):
+Clone it (add `--depth 1` for a lightweight copy: a shallow clone fetches only the tip tree, which
+no longer contains the release bytes; history is not rewritten, so a full clone still carries them):
 
 ```bash
 git clone https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal.git
