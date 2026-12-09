@@ -157,3 +157,9 @@ hosted-CI or live-channel acceptance.
 
 Audio is never committed to `main` (`.gitignore` excludes `audio/` and `*.m4a`). To add or replace
 audio, upload the file to the `audio-64k` release and add its row to `data/audio-manifest.tsv`.
+
+Curated frame captures (`assets/images/*.png`) and raw ASR dumps (`assets/notes/*.json`) of 100 KB or
+more that no note links to are assets of the `curated-assets-v1` release, listed in
+`data/release-manifest.tsv`; `scripts/fetch_release_assets.sh` restores them. `.gitignore` excludes
+new files of those kinds; an image a note links to is added with `git add -f`, anything else goes to
+a release with its manifest row.

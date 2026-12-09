@@ -26,6 +26,7 @@ two disagree, the schema is right and this page is stale.
     images/  html/  prose/  appendices/  bibliography/  csv/   # curated content, by type;
                                                                 # csv/ = legacy AssemblyAI sentence exports
   # audio/ is NOT on main (gitignored): audio-64k release assets, see data/audio-manifest.tsv
+  # unlinked assets/images/*.png and assets/notes/*.json >= 100 KB: curated-assets-v1 release, see data/release-manifest.tsv
 ```
 
 ### `metadata.json`

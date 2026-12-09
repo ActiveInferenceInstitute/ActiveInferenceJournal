@@ -43,7 +43,7 @@ channel ingest run from a Journal-Utilities checkout (see
   exact-commit snapshot. A sibling working tree is not required as executable
   source; the static-site workflow uses its separately pinned producer checkout.
 - **Needs network:** the weekly ingest workflow (YouTube enumeration via `yt-dlp`).
-- **Not on `main`:** audio — the 64 kbps media are files on the [`audio-64k`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/audio-64k) release; `scripts/fetch_audio.sh` puts them in place.
+- **Not on `main`:** audio — the 64 kbps media are files on the [`audio-64k`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/audio-64k) release; `scripts/fetch_audio.sh` puts them in place. Also curated frame captures (`assets/images/*.png`) and raw ASR dumps (`assets/notes/*.json`) of 100 KB or more that no note links to: [`curated-assets-v1`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/curated-assets-v1) release; `scripts/fetch_release_assets.sh` puts them in place.
 
 ## Layout
 
@@ -77,6 +77,10 @@ a more specific series live under `Other/`.
   `scripts/fetch_audio.sh` downloads it into `<item>/audio/<name>.64k.m4a` (gitignored) and checks
   each file against `data/audio-manifest.tsv` (asset, bytes, SHA-256, path).
   Pass a pattern to fetch part of it, e.g. `scripts/fetch_audio.sh BookStream_001`.
+- **Curated frame captures and raw ASR dumps** (935 files, about 871 MB: `<item>/assets/images/*.png`
+  and `<item>/assets/notes/*.json` of 100 KB or more that no note links to) are attached to the
+  [`curated-assets-v1`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/curated-assets-v1) release. `scripts/fetch_release_assets.sh` puts them back in place
+  and checks each against `data/release-manifest.tsv` (same columns; same pattern argument).
 
 ## Using this repository
 
@@ -85,6 +89,7 @@ Clone it (add `--depth 1` for a lightweight copy):
 ```bash
 git clone https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal.git
 cd ActiveInferenceJournal && scripts/fetch_audio.sh  # optional: add the audio (about 806 MB)
+scripts/fetch_release_assets.sh                      # optional: curated frame captures and ASR dumps (about 871 MB)
 ```
 
 Browse or consume the content offline: start from [`INDEX.json`](INDEX.json) (machine)

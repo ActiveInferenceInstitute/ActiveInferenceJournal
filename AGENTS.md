@@ -23,7 +23,8 @@ curated materials from the Active Inference Institute video library. Read
 - **Per-item schema is fixed** — see [`docs/SCHEMA.md`](docs/SCHEMA.md). Keep `metadata.json`
   the single source of truth per item.
 - **Audio is off `main`** — it lives on the `audio-64k` GitHub release (`data/audio-manifest.tsv`, `scripts/fetch_audio.sh`). Never commit `*.m4a`/audio
-  to `main`.
+  to `main`. Frame captures and raw ASR dumps that no note links to go to the `curated-assets-v1`
+  release (`data/release-manifest.tsv`, `scripts/fetch_release_assets.sh`), not to `main`.
 - **Never commit credentials** (cookies, tokens). See the security note in `docs/PIPELINE.md`.
 - Completeness invariant: every non-duplicate channel video is a part in exactly one
   canonical item; records with `duplicate_of` are deliberate secondary copies and are
