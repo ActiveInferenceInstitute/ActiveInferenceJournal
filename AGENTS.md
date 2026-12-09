@@ -31,7 +31,8 @@ curated materials from the Active Inference Institute video library. Read
   `scripts/fetch_release_assets.sh raw` and verify with `python3 scripts/gate/raw_layers.py --journal .`.
   Three newline-named `captions/` SRTs cannot be represented in the TSV contract and stay tracked,
   as do hand-maintained files (`transcript.txt`, `captions/youtube_captions.txt`, `metadata.json`,
-  notes) and `.simple.*` intermediates. See [`README.md#raw-layers`](README.md#raw-layers).
+  notes), `.simple.*` intermediates, and the 25 legacy uppercase `Translations/` SRTs.
+  See [`README.md#raw-layers`](README.md#raw-layers).
 - **Never commit credentials** (cookies, tokens). See the security note in `docs/PIPELINE.md`.
 - Completeness invariant: every non-duplicate channel video is a part in exactly one
   canonical item; records with `duplicate_of` are deliberate secondary copies and are

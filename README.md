@@ -98,8 +98,8 @@ assets and only their manifests are tracked. Nothing here rewrites history.
 `data/release-manifest-<tag>.tsv` holds each tarball's asset name, byte size and SHA-256;
 `data/raw-layers-<tag>.tsv` holds the `layer  asset  bytes  sha256  path` row for every member file.
 Three `captions/` SRTs whose generated names contain a newline cannot be encoded in that TSV
-contract; they stay tracked. Everything else in those directories that is hand-maintained or
-derived (`transcript.txt`, `captions/youtube_captions.txt`, `metadata.json`, `README.md`, notes and
+contract; they stay tracked, as do the 25 legacy uppercase `Translations/` SRTs. Everything else
+in those directories that is hand-maintained or derived (`transcript.txt`, `captions/youtube_captions.txt`, `metadata.json`, `README.md`, notes and
 `.simple.*` intermediates) is not part of a raw-layer manifest.
 
 ```bash

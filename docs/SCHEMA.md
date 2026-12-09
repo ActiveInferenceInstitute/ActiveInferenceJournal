@@ -105,7 +105,8 @@ the source of truth for counts and digests.
 Still tracked: `transcript.txt` (derived text), `captions/youtube_captions.txt` (captions that
 predate diarization), `metadata.json`, `README.md`, curated `assets/` siblings, and `.simple.*`
 intermediates. Three `captions/` SRTs whose generated names contain a newline cannot be encoded in
-the TSV contract byte-for-byte and therefore also stay tracked.
+the TSV contract byte-for-byte and therefore also stay tracked, along with the 25 legacy uppercase
+`Translations/` SRTs (curation backlog).
 
 ```bash
 scripts/fetch_release_assets.sh raw                    # restore every raw layer (about 1.66 GB)
