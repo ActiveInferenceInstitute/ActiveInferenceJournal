@@ -25,7 +25,15 @@ fi
 PATTERN="${1:-.}"
 
 sha_ok() { # sha_ok <sha256> <path>
-  printf '%s  %s\n' "$1" "$2" | sha256sum -c --status
+  # Compare a computed digest instead of `sha256sum -c`: stock macOS
+  # /sbin/sha256sum has no check mode, while GNU and shasum both hash files.
+  local actual
+  if command -v sha256sum >/dev/null 2>&1; then
+    actual=$(sha256sum "$2") || return 1
+  else
+    actual=$(shasum -a 256 "$2") || return 1
+  fi
+  [ "${actual%% *}" = "$1" ]
 }
 
 fetch_curated() {
