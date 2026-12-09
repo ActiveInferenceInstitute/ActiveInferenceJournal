@@ -26,7 +26,8 @@ repository.
 ## Rules
 
 - **No audio on `main`.** Audio lives on the `audio-64k` GitHub release (`data/audio-manifest.tsv`).
-  Never commit `*.m4a`/audio to `main`.
+  Never commit `*.m4a`/audio to `main`. Likewise frame captures and raw ASR dumps that no note
+  links to: they go to the `curated-assets-v1` release (`data/release-manifest.tsv`).
 - **No credentials.** Never commit cookies, tokens, or keys. See the security note in
   [`docs/PIPELINE.md`](docs/PIPELINE.md).
 - **Coverage invariant:** every non-duplicate channel video is a part in exactly one
