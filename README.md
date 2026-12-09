@@ -43,7 +43,7 @@ channel ingest run from a Journal-Utilities checkout (see
   exact-commit snapshot. A sibling working tree is not required as executable
   source; the static-site workflow uses its separately pinned producer checkout.
 - **Needs network:** the weekly ingest workflow (YouTube enumeration via `yt-dlp`).
-- **Not on `main`:** audio — the 64 kbps media are files on the [`audio-64k`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/audio-64k) release; `scripts/fetch_audio.sh` puts them in place. Also curated frame captures (`assets/images/*.png`) and raw ASR dumps (`assets/notes/*.json`) of 100 KB or more that no note links to: [`curated-assets-v1`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/curated-assets-v1) release; `scripts/fetch_release_assets.sh` puts them in place.
+- **Not on `main`:** audio — the 64 kbps media are files on the [`audio-64k`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/audio-64k) release; `scripts/fetch_audio.sh` puts them in place. Also curated frame captures (`assets/images/*.png`) and raw ASR dumps (`assets/notes/*.json`) of 100 KB or more that no note links to: [`curated-assets-v1`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/curated-assets-v1) release; `scripts/fetch_release_assets.sh` puts them in place. The generator-owned raw layers — `transcript.json`, `captions/**/*.srt`, `translations/**/*.srt`, and legacy `assets/csv/*.csv` — are on the [`raw-transcripts-v1`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/raw-transcripts-v1) and [`2026-12-09`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/2026-12-09) releases; `scripts/fetch_release_assets.sh raw` restores them (see [Raw layers](#raw-layers)).
 
 ## Layout
 
@@ -54,10 +54,10 @@ alongside, e.g. `data/video/<other-channel>/…` or `data/<other-type>/<source>/
 data/video/activeinferenceinstitute/<Series>/<item>/
   metadata.json     # canonical: series, item, parts[{video_id, url, title, duration, upload_date, speakers}]
   transcript.txt    # derived speaker-labeled text (part-tagged when multi-part)
-  transcript.json   # raw diarized segments — immutable, SPEAKER_NN labels (where available)
-  captions/         # original-language .srt (+ youtube_captions.txt where captions predate diarization)
-  translations/     # translated .srt (per language)
-  assets/           # images, html, prose, appendices, bibliography, …
+  transcript.json   # raw diarized segments — release-hosted (see Raw layers)
+  captions/         # original-language .srt — release-hosted (+ youtube_captions.txt stays tracked)
+  translations/     # translated .srt — release-hosted (per language)
+  assets/           # images (release-hosted when unlinked), html, prose, appendices, bibliography, csv (release-hosted)
   README.md         # human nav: titles, links, contents
 docs/               # technical documentation (SCHEMA.md, …)
 INDEX.json          # machine entry point: every item, its videos, paths
@@ -82,14 +82,48 @@ a more specific series live under `Other/`.
   [`curated-assets-v1`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/curated-assets-v1) release. `scripts/fetch_release_assets.sh` puts them back in place
   and checks each against `data/release-manifest.tsv` (same columns; same pattern argument).
 
+### Raw layers
+
+The immutable raw diarization and caption layers are generator-owned, so the tarballs are release
+assets and only their manifests are tracked. Nothing here rewrites history.
+
+| Layer | Files | Size | Release tag | Tracked manifest |
+| --- | ---: | ---: | --- | --- |
+| `transcript.json` over 1 MiB | 230 | 645 MB | [`raw-transcripts-v1`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/raw-transcripts-v1) | [`data/raw-layers-raw-transcripts-v1.tsv`](data/raw-layers-raw-transcripts-v1.tsv) |
+| `transcript.json` up to 1 MiB | 214 | 150 MB | [`2026-12-09`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/2026-12-09) | [`data/raw-layers-2026-12-09.tsv`](data/raw-layers-2026-12-09.tsv) |
+| `captions/**/*.srt` | 923 | 112 MB | [`2026-12-09`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/2026-12-09) | [`data/raw-layers-2026-12-09.tsv`](data/raw-layers-2026-12-09.tsv) |
+| `translations/**/*.srt` | 3,136 | 527 MB | [`2026-12-09`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/2026-12-09) | [`data/raw-layers-2026-12-09.tsv`](data/raw-layers-2026-12-09.tsv) |
+| `assets/csv/*.csv` | 1,712 | 224 MB | [`2026-12-09`](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/releases/tag/2026-12-09) | [`data/raw-layers-2026-12-09.tsv`](data/raw-layers-2026-12-09.tsv) |
+
+`data/release-manifest-<tag>.tsv` holds each tarball's asset name, byte size and SHA-256;
+`data/raw-layers-<tag>.tsv` holds the `layer  asset  bytes  sha256  path` row for every member file.
+Three `captions/` SRTs whose generated names contain a newline cannot be encoded in that TSV
+contract; they stay tracked. Everything else in those directories that is hand-maintained or
+derived (`transcript.txt`, `captions/youtube_captions.txt`, `metadata.json`, `README.md`, notes and
+`.simple.*` intermediates) is not part of a raw-layer manifest.
+
+```bash
+scripts/fetch_release_assets.sh raw                    # all raw layers, about 1.66 GB
+scripts/fetch_release_assets.sh raw 'LiveStream_055'   # only paths matching this grep -E pattern
+python3 scripts/gate/raw_layers.py --journal .         # verify installed files without downloading
+```
+
+The fetch checks the tarball digest before extracting and each member digest before replacing a
+file, skips files that already match, and removes partial downloads. `./run.sh full` runs the same
+inventory check first: missing or mismatched files fail with `raw layers: FAIL` and
+`restore them with: scripts/fetch_release_assets.sh raw`; a bad download or member stops with
+`checksum mismatch: <asset|path>` and leaves the existing file untouched.
+
 ## Using this repository
 
-Clone it (add `--depth 1` for a lightweight copy):
+Clone it (add `--depth 1` for a lightweight copy; release bytes are not in git history, so a shallow
+clone stays small):
 
 ```bash
 git clone https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal.git
 cd ActiveInferenceJournal && scripts/fetch_audio.sh  # optional: add the audio (about 806 MB)
 scripts/fetch_release_assets.sh                      # optional: curated frame captures and ASR dumps (about 871 MB)
+scripts/fetch_release_assets.sh raw                  # optional: raw transcript/caption/CSV layers (about 1.66 GB)
 ```
 
 Browse or consume the content offline: start from [`INDEX.json`](INDEX.json) (machine)

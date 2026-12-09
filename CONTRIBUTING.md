@@ -28,6 +28,12 @@ repository.
 - **No audio on `main`.** Audio lives on the `audio-64k` GitHub release (`data/audio-manifest.tsv`).
   Never commit `*.m4a`/audio to `main`. Likewise frame captures and raw ASR dumps that no note
   links to: they go to the `curated-assets-v1` release (`data/release-manifest.tsv`).
+- **No generator-owned raw layers on `main`.** `transcript.json`, `captions/**/*.srt`,
+  `translations/**/*.srt`, and legacy `assets/csv/*.csv` are release assets listed in
+  `data/raw-layers-*.tsv`; restore them with `scripts/fetch_release_assets.sh raw` and verify with
+  `python3 scripts/gate/raw_layers.py --journal .`. Three newline-named caption SRTs cannot be
+  represented in the TSV contract and stay tracked. See
+  [`docs/SCHEMA.md#where-raw-layers-live`](docs/SCHEMA.md#where-raw-layers-live).
 - **No credentials.** Never commit cookies, tokens, or keys. See the security note in
   [`docs/PIPELINE.md`](docs/PIPELINE.md).
 - **Coverage invariant:** every non-duplicate channel video is a part in exactly one
