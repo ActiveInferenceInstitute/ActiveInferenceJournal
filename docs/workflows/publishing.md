@@ -29,11 +29,12 @@ Documentation here is a view over source-owned facts, not a second place to keep
 
 One active copy per repository. The gate command is the *only* documented way to run a
 member's checks; a command that is not an arm of that entry point is not part of the gate.
+Standalone manuscript recipes may use the pinned Template renderer outside the gate.
 
 | Repository | Gate entry point | Arms | Docs index | Manuscript command | GNN pin |
 | --- | --- | --- | --- | --- | --- |
-| ActiveInferenceJournal (lead) | `./run.sh <arm>` | `lint docs identity fast full gnn all bench` | `docs/documentation-index.md` | none | `.github/gnn-pin.json` |
-| Journal_Utilities | `uv run python run.py gate <arm>` | `lint format types test test-full docs gnn` | `docs/documentation-index.md` | none | member copy |
+| ActiveInferenceJournal (lead) | `./run.sh <arm>` | `lint docs identity fast full gnn all bench` | `docs/documentation-index.md` | [Pinned Template stages 03 and 04](../manuscript/README.md#render-and-validate) | `.github/gnn-pin.json` |
+| Journal_Utilities | `uv run python run.py gate <arm>` | `lint format types test test-full docs gnn` | `docs/documentation-index.md` | [Pinned Template stages 03 and 04](https://github.com/ActiveInferenceInstitute/Journal_Utilities/blob/main/docs/manuscript/README.md#render-and-validate) | member copy |
 | institute_website | `./run.sh <arm>` | `lint fast full docs gnn build browser` | `docs/documentation-index.md` | none | member copy |
 | ISSS | `./run.sh <arm>` | `lint test test-cov docs gnn ci timings` | `docs/documentation-index.md` | none | member copy |
 | Knowledge-Engineering | `python .github/scripts/gate.py <arm>` | `links python notebooks checkpoints archive tests gnn fast full timings` | `docs/documentation-index.md` | none | member copy |

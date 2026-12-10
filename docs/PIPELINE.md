@@ -18,7 +18,7 @@ YouTube (@ActiveInference)
                                    → INDEX.json/INDEX.md derived from metadata.json
   └─ scripts/repair_split_transcripts.py
                                    → session IDs/headings in merged transcript artifacts
-  └─ scripts/translate_subtitles.py / translate_subtitles_openrouter.py
+  └─ scripts/translate_subtitles_openrouter.py
                                    → 11-language subtitle translation under translations/
   └─ scripts/validate_journal.py   → read-only release/integrity gate
 ```
@@ -28,7 +28,7 @@ YouTube (@ActiveInference)
 - **All channel videos:** every non-duplicate video on the Institute channel is a part
   in exactly one canonical item. Records marked with `duplicate_of` are deliberate
   secondary copies and are excluded from missing/duplicate coverage counts. Coverage
-  is reconciled against the channel manifest (`Journal-Utilities/data/output/channel_videos.json`);
+  is reconciled against the channel manifest (`Journal_Utilities/data/output/channel_videos.json`);
   the target is `missing == 0`.
 - **Idempotent:** re-running the generators only adds genuinely-missing videos/parts and
   rebuilds derived files (`metadata.json`, `transcript.txt`, indexes). Multi-part items
@@ -44,7 +44,7 @@ Run these commands from the Journal-Utilities checkout. Enrichment is dry-run by
 default; only the explicit `--apply` command writes canonical metadata.
 
 ```bash
-cd ../Journal-Utilities
+cd ../Journal_Utilities
 uv run python scripts/enrich_metadata.py --journal ../ActiveInferenceJournal
 uv run python scripts/enrich_metadata.py --journal ../ActiveInferenceJournal --apply
 uv run python scripts/repair_split_transcripts.py \
