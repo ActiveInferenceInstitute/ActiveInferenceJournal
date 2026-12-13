@@ -11,6 +11,23 @@ records metadata and enabled formats, and [the bibliography](references.bib)
 records the source revisions. The [documentation hub](../README.md) links to
 the operating guides.
 
+## Reading the opening figures
+
+The cover counts items by part multiplicity. Two graphical abstracts derive the
+part-entry denominator and identify the repeated IDs in the cited inventory. The
+[source ledger](claim-ledger.json) and the SHA-256 of [the index](../../INDEX.json)
+bind the study to the snapshot in the bibliography. A later inventory change
+requires an explicit reanalysis or restoration of the cited index in the disposable
+rendering checkout. The [publication artwork](../../publication/figures/cover.png)
+stays separate from generated corpus data.
+
+The [drawing script](../../scripts/manuscript_art.py) checks the
+[figure registry](../../publication/figures/figure_registry.json) and stages the
+three original illustrations in the disposable checkout. Run the same script
+with `--draw` in the pinned template environment to rebuild the artwork
+after reviewing changes. Inspect the images, source hashes, captions and
+alternative text before accepting a new registry.
+
 ## Render and validate
 
 Run from a disposable checkout of this repository with Git, uv, a supported Python,
@@ -28,6 +45,7 @@ cd "$renderer_checkout"
 uv sync --locked --no-default-groups
 mkdir -p projects/working
 ln -s "$source_checkout" "projects/working/$project"
+uv run --no-sync python "$source_checkout/scripts/manuscript_art.py"
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project "working/$project"
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project "working/$project"
 ```
