@@ -1,5 +1,9 @@
 # A source-namespaced corpus of Active Inference Institute video records
 
+**Daniel Ari Friedman**
+
+Active Inference Institute
+
 This repository report documents the public implementation and its evidence.
 Start with the [abstract](00_abstract.md) and [introduction](01_introduction.md).
 The numbered Markdown sources assemble in order. [Configuration](config.yaml)
