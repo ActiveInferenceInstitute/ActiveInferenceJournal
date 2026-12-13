@@ -60,3 +60,10 @@ robotics duplicates).
 ## Manuscript
 
 [Paper source and template render instructions](manuscript/README.md).
+
+## Can a reader trace a caption to the right recording?
+
+Take one source and video identifier through the
+[corpus methods](manuscript/02_methods.md). Follow its metadata, transcript and caption
+files, then use the [reproduction notes](manuscript/04_reproducibility.md) to identify
+the snapshot. A title shared by two recordings is insufficient to join those records.
