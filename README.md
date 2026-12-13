@@ -182,3 +182,7 @@ This repository carries a committed [`.aii/`](.aii/README.md) sidecar with curat
 InstituteOS metadata (`aii-sidecar/v1`): category, maturity, ecosystem relations,
 key artifacts, provenance, and portable tasks. Internal InstituteOS tooling
 reads it. The sidecar does not affect the project's build or runtime.
+
+## Active Inference Skills
+
+See the [repository skill bundle](skills/README.md) for portable procedures, their source revisions, and installation instructions.
