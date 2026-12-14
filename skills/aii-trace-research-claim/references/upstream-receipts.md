@@ -10,3 +10,7 @@
 Consider a sentence that credits an FEP Formal catalogue run with verifying all listed Lean topics. The retained `fep-formal-catalogue` run used `bash scripts/setup_checkout.sh --catalogue-only` at `2c013aaf8797791644d837c5d8396e446cf7b529`. Its report covers 168 catalogue topics, current atlas and dashboard projections, zero processed Lean topics, and verification capability false. The run supports catalogue generation and projection status at that revision.
 
 Request the named declarations, environment and independently recorded native proof outcomes for the verification claim. Report them separately if they are located. [Retained run register](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/runs.json)
+
+## Trace the measurement behind a summary figure
+
+Begin with one labeled panel and its caption. Follow the figure registry to the producer, the producer to the source table, and the table to its input or receipt. Align the subset, units and denominator through all four links. Return the first missing link when the chart is authentic but its numerical source cannot be reviewed.
