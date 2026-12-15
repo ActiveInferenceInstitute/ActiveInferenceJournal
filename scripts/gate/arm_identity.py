@@ -18,6 +18,7 @@ from __future__ import annotations
 import sys
 
 import identity
+import identity_profiles
 import identity_selftest
 from common import ROOT, log
 
@@ -37,6 +38,15 @@ def run(argv: list[str]) -> int:
     problem = identity.verify_copy(SCHEMA, CONTRACT)
     if problem:
         failures.append(problem)
+
+    # The checked-in current profile also works in a shallow CI checkout.
+    # Historical replay is a separate, offline check using local Git objects.
+    try:
+        identity_profiles.verify_copy(
+            ROOT, identity_profiles.profiles()["projected"], require_selftest=True
+        )
+    except (identity_profiles.Mismatch, OSError) as exc:
+        failures.append(f"projected profile mismatch: {exc}")
 
     # Real-file corpus admission and matching/diverged artifact-copy regressions.
     failures += identity_selftest.run()
