@@ -119,9 +119,8 @@ An `INDEX.json`-only consumer is safe: `path`, `series`, `item`, `parts` and
 
 ## Shared concerns and their canonical home
 
-Each concern below is implemented in every member. That is why it is a contract and
-not a preference: nine copies of a link checker are nine chances to disagree about
-what a broken link is.
+A shared concern can have several deployed implementations. The table records
+which members carry each concern and where to check it.
 
 | Concern | Copies | Evidence | Canonical home |
 | --- | --- | --- | --- |
@@ -130,7 +129,7 @@ what a broken link is.
 | Docs-index coverage rule | 4 | `arm_docs.py:153-172`; `check_docs_links.py:86-96` (JU); `check_docs.py:97-111` (act_inf); `scripts/measure_gates.py:59-66` (website). ISSS, KE, RDE, ATLAS, Garden check no coverage at all. | this repository: [`../../scripts/gate/arm_docs.py`](../../scripts/gate/arm_docs.py) |
 | Arm measurement → generated Markdown | 9 | `arm_bench.py`; `run.py:809-912` (JU); `scripts/gate_report.py:176-185` (ISSS); `scripts/gate.py:159-203` (act_inf); `scripts/gate_metrics.py:215-216` (RDE); `scripts/gate_metrics.py:277,290` (ATLAS); `.github/scripts/gate.py:208-232` (KE); `scripts/gate.py:373-418` (Garden); `scripts/measure_gates.py:110-111` (website) | this repository: [`../../scripts/gate/arm_bench.py`](../../scripts/gate/arm_bench.py) |
 | GNN pin | 9 files, 9 wrappers | published lead pin and dated member observations (above); wrappers: `arm_gnn.py`, `scripts/gnn_conformance.py` (JU, ISSS, ATLAS), `scripts/check_gnn_conformance.py` (website, Garden), `scripts/gnn_conformance.py` (RDE), `scripts/gnn_conformance.py` (act_inf) | this repository: [`../../.github/GNN.md`](../../.github/GNN.md) + [`../../.github/gnn-pin.json`](../../.github/gnn-pin.json) |
-| Record identity grammar | 1 schema, 0 members | this page and [`record-identity.schema.json`](record-identity.schema.json) | this repository |
+| Record identity grammar | 1 lead, 5 active member copies | [Profile comparison](#record-identity-profiles-and-migration-boundaries) and [`record-identity.schema.json`](record-identity.schema.json) | this repository |
 | Journal schema prose, mirrored by hand | 2 | [`../SCHEMA.md`](../SCHEMA.md) and Journal_Utilities `docs/reference/JOURNAL_SCHEMA.md`, declared mirrored and measured 2026-11-12 at 183 differing lines | this repository: [`../SCHEMA.md`](../SCHEMA.md) |
 
 The last row is the reason this contract exists. A declared mirror with no drift test
@@ -177,13 +176,75 @@ Journal corpus. Garden-of-Iris retains its own Markdown inventory, adapter and
 generated-facts check. Its direct `check_links()`/`check_docs_index()` path needs
 the selected `arm_docs.py` and existing dependencies; adopting/exposing the
 native docs arm also requires `docs_selftest.py`. Adopting the new identity
-arm/selftests requires the coherent identity module, selftest and unchanged
+arm/selftests requires the coherent identity module, selftest and matching
 schema. No member copies or pins are changed by lead source qualification.
+
+## Record identity profiles and migration boundaries
+
+The [versioned manifest](identity-profiles.json) identifies the producer commit
+and full SHA-256 digests of each checker, schema, selftest and historical
+contract. Both schemas declare `record-identity/v1`. Specify the profile as well
+as this label when comparing results. The session suffix is the digits after
+`_sess`. Each row gives expected results on the same eight one-part records.
+
+| Profile | Session suffix grammar | Corpus checker accepts among 00, 01, 99, 100, 001 | Wrong session video, inconsistent INDEX parts, stale transcript flag |
+| --- | --- | --- | --- |
+| [legacy](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/tree/d8ec888a8f3051a66bed9af047ee4b206050bdce) | 00–99 in two digits | All five | Accepts all three |
+| [projected](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/tree/0211cf8c2f804671fc0edf69b150b06e37f08902) | 01–99 in two digits, then 100 onward without leading zeros | 01, 99, 100 | Rejects each with a specific diagnostic |
+
+The legacy checker omits these projection checks. In particular, its acceptance
+of 100 gives no evidence that the legacy regex allows 100. Neither checker
+implements general JSON Schema validation.
+
+The lead runs `./run.sh identity` and `./run.sh docs` even on shallow clones.
+The identity arm compares the deployed trio with the projected profile and checks
+the real corpus. For an offline comparison, use the
+[historical replay](../../scripts/gate/identity_profiles.py) from the lead
+checkout with both commits already present.
+
+```bash
+python3 -IB scripts/gate/identity_profiles.py
+python3 -IB scripts/gate/identity_profiles.py --copy ../ATLAS --profile legacy
+```
+
+The first command verifies Git blobs against the manifest before running either
+reader on a temporary record with a transcript file. It swaps each schema,
+checker and selftest in both directions. Even when the local digest check
+passes after recomputation, the profile check must reject all six combinations.
+The second command only reads a consumer's checker, schema and any included
+selftest. It never runs consumer code or requires a corpus. Exit 3 means a
+producer object is unavailable, 4 means an artifact or manifest mismatch, and
+1 means a replay or I/O failure. A successful comparison describes only these
+probes and the selected immutable bytes.
+
+### Member decisions at the compatibility review
+
+Retain the following deployed readers pending review by each repository owner.
+An advance should change its immutable producer reference, checker, schema,
+any selftest and local digest block together. Run both the profile comparison
+and the member's native checks before adopting. Review new producer commits
+with a separate profile entry and replay outcomes, preserving the existing
+rows and updating the reviewed manifest hash in the replay script.
+
+| Member | Decision | Local checks to preserve |
+| --- | --- | --- |
+| ATLAS | Retain legacy copy | `./gate docs` |
+| Garden-of-Iris | Retain legacy copy and docs adapter | `python scripts/gate.py docs` including generated facts |
+| Journal_Utilities | Retain legacy copy | `uv run --frozen python run.py gate lint format types test docs` |
+| Knowledge-Engineering | Retain legacy copy for archives | `python .github/scripts/gate.py fast` and the archive arm with links, Python, notebooks and checkpoints |
+| act_inf_metaanalysis | Retain legacy copy | `./run.sh docs` |
+| institute_website | No copied reader assumed | Keep its transcript consumer independent |
+
+Preserve the original [ISSS](https://github.com/ActiveInferenceInstitute/ISSS/tree/7374891d7d3fd07a8122370d1b65d01b295ce1a2)
+and [Research-Discovery-Engine](https://github.com/ActiveInferenceInstitute/Research-Discovery-Engine/tree/948b34c7615273f8c2342fdefe874844ece660c2)
+archives, including release evidence and their separate GNN pins. The latter
+uses `Docs/` and its archived digest declaration differs from the GNN pin
+file. Preserve both historical values for readers reproducing those results.
 
 ## Migration step for every member
 
-Every member takes the same step, and it is one step, not a rewrite: **stop keeping a
-private copy of a shared concern; point at the canonical one and pin it by digest.**
+For active members choosing to migrate a shared concern, point at the canonical
+source and pin it by digest. Keep archived repositories at their recorded revisions.
 
 1. Record the four facts this page lists for you (gate command, docs index path, manuscript
    command, pin) in your `.aii/config.yaml` under `tasks:` — one task per documented arm
