@@ -27,7 +27,7 @@ Return a chain with a locator at each step, an explicit label for the evidence y
 
 ## First check
 
-Start with one figure caption and check the named quantity, units and conditions against the figure registry or retained run. Return the strongest source-supported wording. If there is no matching receipt, identify the missing link and report the supported attribution separately.
+Trace one quoted figure caption to its registered output and input run. Return the caption locator, experiment scope, and strongest wording justified by the retained run. If the data and generator match but the caption extends the denominator to a wider population, preserve the derivation finding and narrow the claim to the observed population.
 
 ## Choose a reference
 
