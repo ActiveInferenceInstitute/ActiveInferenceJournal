@@ -85,7 +85,7 @@ _Daniel:_
 
  And then we'll carry on with the first lecture,
  here.
- Check out the video description for a link to the [Course Overview website](https://coda.io/@active-inference-institute/fields-physics-2023), where you can ask questions that will be answered asynchronously; register to participate in the discussions, which happen about two weeks after each of the six lecture sessions; and just learn more about this area.
+ Check out the video description for a link to the [Course Overview website](https://docs.superhuman.com/d/_dhwI_xbGzuD), where you can ask questions that will be answered asynchronously; register to participate in the discussions, which happen about two weeks after each of the six lecture sessions; and just learn more about this area.
  So thank you both so much for joining into this adventure
  we are starting now.
 
@@ -672,7 +672,7 @@ _Chris:_
  The first discussion session, which Ander is going to lead, will be the 3rd of June at this same time, i.e. 5 o'clock European time.
  And then my session number two will be in mid June.
 
- And if you look at the course website [1st Discussion; 2nd Lecture](https://coda.io/@active-inference-institute/fields-physics-2023/questions-answers-3), there's this subsidiary website for interactive Q and A.
+ And if you look at the course website [1st Discussion; 2nd Lecture](https://docs.superhuman.com/d/_dhwI_xbGzuD/_suvInimG), there's this subsidiary website for interactive Q and A.
  And I invite everyone to post questions, and discuss them; and hope that we'll have an interesting exchange and that everyone will come to sort of an understanding of what was talked about today through discussion.
 
  And we'll be interested in being back in June to see how to formulate this in quantum theory.

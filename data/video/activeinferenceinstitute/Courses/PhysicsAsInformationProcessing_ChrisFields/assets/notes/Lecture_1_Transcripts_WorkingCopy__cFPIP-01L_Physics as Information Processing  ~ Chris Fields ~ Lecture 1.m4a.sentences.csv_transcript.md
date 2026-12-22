@@ -21,7 +21,7 @@ date: "2023-05-18 Version 1.0"
 
 00:20 [[start:20366][end:23540]] And then we'll carry on with the first lecture,
 [[start:23620][end:24152]] here.
-[[start:24286][end:44084]] Check out the video description for a link to the [Course Overview website](https://coda.io/@active-inference-institute/fields-physics-2023), where you can ask questions that will be answered asynchronously; register to participate in the discussions, which happen about two weeks after each of the six lecture sessions; and just learn more about this area.
+[[start:24286][end:44084]] Check out the video description for a link to the [Course Overview website](https://docs.superhuman.com/d/_dhwI_xbGzuD), where you can ask questions that will be answered asynchronously; register to participate in the discussions, which happen about two weeks after each of the six lecture sessions; and just learn more about this area.
 [[start:44202][end:49264]] So thank you both so much for joining into this adventure
 [[start:49312][end:51140]] we are starting now.
 
@@ -608,7 +608,7 @@ date: "2023-05-18 Version 1.0"
 [[start:3087200][end:3097250]] The first discussion session, which Ander is going to lead, will be the 3rd of June at this same time, i.e. 5 o'clock European time.
 [[start:3098180][end:3102960]] And then my session number two will be in mid June.
 
-51:43 [[start:3103700][end:3111910]] And if you look at the course website [1st Discussion; 2nd Lecture](https://coda.io/@active-inference-institute/fields-physics-2023/questions-answers-3), there's this subsidiary website for interactive Q and A.
+51:43 [[start:3103700][end:3111910]] And if you look at the course website [1st Discussion; 2nd Lecture](https://docs.superhuman.com/d/_dhwI_xbGzuD/_suvInimG), there's this subsidiary website for interactive Q and A.
 [[start:3112360][end:3132060]] And I invite everyone to post questions, and discuss them; and hope that we'll have an interesting exchange and that everyone will come to sort of an understanding of what was talked about today through discussion.
 
 52:12 [[start:3132560][end:3140888]] And we'll be interested in being back in June to see how to formulate this in quantum theory.
