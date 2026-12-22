@@ -4,7 +4,7 @@ Content of the Active Inference Journal — transcripts, metadata, captions, tra
 and curated materials from the [Active Inference Institute](https://www.youtube.com/@ActiveInference)
 video library.
 
-<a href="https://zenodo.org/badge/latestdoi/562916661"><img src="https://zenodo.org/badge/562916661.svg" alt="DOI"></a>
+<a href="https://doi.org/10.5281/zenodo.21074926"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21074926.svg" alt="DOI"></a>
 [![Journal integrity](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/actions/workflows/journal-integrity.yml/badge.svg)](https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/actions/workflows/journal-integrity.yml)
 
 Learn more: https://activeinference.institute/learning/ ·
