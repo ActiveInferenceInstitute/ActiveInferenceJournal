@@ -30,7 +30,48 @@ def fail(message: str) -> None:
     failures.append(message)
 
 
+def _block_entries(lines: list[str], index: int) -> list[str]:
+    """Return the indented entries below the block key on ``index``."""
+    indent = len(lines[index]) - len(lines[index].lstrip())
+    entries: list[str] = []
+    for entry in lines[index + 1 :]:
+        if not entry.strip():
+            continue
+        if len(entry) - len(entry.lstrip()) <= indent:
+            break
+        entries.append(entry.strip())
+    return entries
+
+
+def check_sparse_checkout_modes() -> None:
+    """A sparse-checkout file pattern requires non-cone mode.
+
+    ``actions/checkout`` defaults to cone mode, where every sparse-checkout
+    entry must be a directory. A file entry aborts the checkout before the job
+    runs, so require the explicit non-cone opt-out next to the block.
+    """
+    for path in sorted(WORKFLOWS.glob("*.yml")):
+        rel = path.relative_to(ROOT)
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for index, line in enumerate(lines):
+            if not re.match(r"^\s*sparse-checkout:\s*\|?\s*$", line):
+                continue
+            entries = _block_entries(lines, index)
+            if not any("." in entry.rsplit("/", 1)[-1] for entry in entries):
+                continue
+            window = lines[max(0, index - 8) : index + 12]
+            if not any(
+                re.match(r"^\s*sparse-checkout-cone-mode:\s*false\s*$", entry)
+                for entry in window
+            ):
+                fail(
+                    f"{rel}:{index + 1}: sparse-checkout lists a file pattern; "
+                    "set sparse-checkout-cone-mode: false"
+                )
+
+
 def check_workflows() -> None:
+    check_sparse_checkout_modes()
     for path in sorted(WORKFLOWS.glob("*.yml")):
         rel = path.relative_to(ROOT)
         lines = path.read_text(encoding="utf-8").splitlines()
