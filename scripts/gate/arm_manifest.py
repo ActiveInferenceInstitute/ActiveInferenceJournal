@@ -58,7 +58,7 @@ def reconcile(manifest_path: Path, index_path: Path) -> list[str]:
         warnings.append(
             f"channel_videos.json is {age} days old (enumerated_at "
             f"{manifest['enumerated_at']}) - exceeds the {FRESHNESS_DAYS}-day "
-            "freshness budget (E13); refresh via the scheduled enumeration"
+            "freshness budget (E13); see \"Refresh the video list\" in docs/OPERATIONS.md"
         )
     if duplicated:
         warnings.append(f"manifest contains {len(duplicated)} duplicate video ids: {duplicated[:5]}")
