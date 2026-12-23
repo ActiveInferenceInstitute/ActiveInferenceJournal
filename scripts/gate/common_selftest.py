@@ -7,6 +7,7 @@ No network, dependency installation, user checkout mutation or provider runtime.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -138,7 +139,7 @@ class ExactSnapshotTests(unittest.TestCase):
         self.consumer = self.root / "consumer"
         self.gate = self.consumer / "scripts/gate"
         self.gate.mkdir(parents=True)
-        for name in ("common.py", "utilities.py", "arm_manifest.py"):
+        for name in ("common.py", "utilities.py", "arm_manifest.py", "raw_layers.py"):
             shutil.copy2(SOURCE / name, self.gate / name)
         (self.gate / "probe_driver.py").write_text(DRIVER, encoding="utf-8")
         self.cache = self.root / "cache"
@@ -182,6 +183,22 @@ class ExactSnapshotTests(unittest.TestCase):
         self.write_pin(self.revision)
         (self.consumer / "record.json").write_text('{"record": "committed"}', encoding="utf-8")
         (self.consumer / "INDEX.json").write_text('{"items": []}', encoding="utf-8")
+        self.write_raw_layer()
+
+    def write_raw_layer(self):
+        """Give the raw layer inventory one release that holds one real member."""
+        member = self.consumer / "raw member.json"
+        member.write_text("{}", encoding="utf-8")
+        size, digest = member.stat().st_size, hashlib.sha256(member.read_bytes()).hexdigest()
+        data = self.consumer / "data"
+        data.mkdir()
+        (data / "release-manifest-fixture.tsv").write_text(
+            f"asset\tbytes\tsha256\tpath\nfixture.tar.gz\t1\t{'0' * 64}\t.\n", encoding="utf-8",
+        )
+        (data / "raw-layers-fixture.tsv").write_text(
+            f"layer\tasset\tbytes\tsha256\tpath\nfixture\tfixture.tar.gz\t{size}\t{digest}\t{member.name}\n",
+            encoding="utf-8",
+        )
 
     def git(self, *args, input=None):
         return subprocess.run(
