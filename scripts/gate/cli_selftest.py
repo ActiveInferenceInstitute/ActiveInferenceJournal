@@ -164,6 +164,7 @@ class AggregateProcessTests(unittest.TestCase):
         workflows.mkdir(parents=True)
         schema = workflows / "record-identity.schema.json"
         shutil.copy2(ROOT / "docs" / "workflows" / schema.name, schema)
+        shutil.copy2(ROOT / "docs" / "workflows" / "identity-profiles.json", workflows)
         digest = hashlib.sha256(schema.read_bytes()).hexdigest()
         (workflows / "publishing.md").write_text(f"{schema.name}  {digest}\n", encoding="utf-8")
         (self.root / "docs" / "documentation-index.md").write_text(

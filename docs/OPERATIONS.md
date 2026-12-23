@@ -96,6 +96,20 @@ does not pass it. Set differences remain printed diagnostics even in strict
 mode; producer integrity validation is a separate check. Strict-policy adoption
 and scheduled refresh remain maintainer decisions.
 
+### Refresh the video list
+
+The list is `data/output/channel_videos.json` in Journal-Utilities. The gate reads
+it at the pinned `gate` revision. No schedule refreshes it, so a maintainer does.
+
+1. In a Journal-Utilities checkout, run the enumeration in its
+   [ingest guide](https://github.com/ActiveInferenceInstitute/Journal_Utilities/blob/main/docs/pipeline/m3-ingest.md).
+   It needs no API key. Set each `view_count` to `null`, compare the result with the
+   previous list, and submit it there.
+2. Ingest the new videos into this repository. Run this step on a home or office
+   connection: YouTube refuses video details to cloud machines.
+3. Move the `gate` revision in the pin file to the merged list, then run
+   `./run.sh full`. The integrity check fails while a listed video is missing here.
+
 ### Deploy GitHub Pages
 
 The build job checks out Journal-Utilities at the pin, then runs
