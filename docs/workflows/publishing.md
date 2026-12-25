@@ -148,7 +148,7 @@ identity.py  a7258f6a92e95437091332de222066f4bdf89f78df16dc82867f29d751654100
 identity_selftest.py  8021a807d62ece306e4076ca5b418f6c11356967f553f749f80eb0be3f1577cf
 arm_docs.py  fdab3423cc0ef72f38f7f1e3037d7f71a74aa81f25a10b1adf006c73c3b816b2
 docs_selftest.py  2d5c7b24f22ad78dbd0d3d799d790909b5e519968a820f7e02756f5ad396f5d8
-gnn-pin.json  b9089b65987cd51fbe56c37a3bc38abf046e582f642c43e3b6d98f1dca937cc9
+gnn-pin.json  631d26d649fb4003600c09342897c41023081b20b61773de881c1c4dd1dc62b9
 ```
 
 A member verifies its own copy with the same module and the same rule:
