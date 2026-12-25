@@ -1,6 +1,6 @@
 # ActiveInferenceJournal — Index
 
-678 items · 849 video records · 19 series · 845 unique video IDs. Root: `data/video/activeinferenceinstitute/`. Machine index: `INDEX.json`.
+689 items · 861 video records · 19 series · 857 unique video IDs. Root: `data/video/activeinferenceinstitute/`. Machine index: `INDEX.json`.
 
 ## ActiveInferAntStream (18)
 - ✓ [`ActiveInferAntStream_001`](data/video/activeinferenceinstitute/ActiveInferAntStream/ActiveInferAntStream_001/) — 2 video record(s)
@@ -103,7 +103,7 @@
 - ✓ [`SocialConstraints_Lecture`](data/video/activeinferenceinstitute/Courses/ActiveInferenceForTheSocialSciences/SocialConstraints_Lecture/) — 1 video record(s)
 - ✓ [`PhysicsAsInformationProcessing_ChrisFields`](data/video/activeinferenceinstitute/Courses/PhysicsAsInformationProcessing_ChrisFields/) — 14 video record(s)
 
-## GuestStream (131)
+## GuestStream (134)
 - ✓ [`GuestStream_001`](data/video/activeinferenceinstitute/GuestStream/GuestStream_001/) — 1 video record(s)
 - ✓ [`GuestStream_002`](data/video/activeinferenceinstitute/GuestStream/GuestStream_002/) — 1 video record(s)
 - ✓ [`GuestStream_003`](data/video/activeinferenceinstitute/GuestStream/GuestStream_003/) — 1 video record(s)
@@ -217,7 +217,7 @@
 - ✓ [`GuestStream_112`](data/video/activeinferenceinstitute/GuestStream/GuestStream_112/) — 1 video record(s)
 - ✓ [`GuestStream_113`](data/video/activeinferenceinstitute/GuestStream/GuestStream_113/) — 1 video record(s)
 - ✓ [`GuestStream_114`](data/video/activeinferenceinstitute/GuestStream/GuestStream_114/) — 1 video record(s)
-- ✓ [`GuestStream_115`](data/video/activeinferenceinstitute/GuestStream/GuestStream_115/) — 1 video record(s)
+- ✓ [`GuestStream_115`](data/video/activeinferenceinstitute/GuestStream/GuestStream_115/) — 2 video record(s)
 - ✓ [`GuestStream_116`](data/video/activeinferenceinstitute/GuestStream/GuestStream_116/) — 1 video record(s)
 - ✓ [`GuestStream_117`](data/video/activeinferenceinstitute/GuestStream/GuestStream_117/) — 1 video record(s)
 - ✓ [`GuestStream_118`](data/video/activeinferenceinstitute/GuestStream/GuestStream_118/) — 1 video record(s)
@@ -235,6 +235,9 @@
 - · [`GuestStream_130`](data/video/activeinferenceinstitute/GuestStream/GuestStream_130/) — 1 video record(s)
 - · [`GuestStream_131`](data/video/activeinferenceinstitute/GuestStream/GuestStream_131/) — 1 video record(s)
 - · [`GuestStream_132`](data/video/activeinferenceinstitute/GuestStream/GuestStream_132/) — 1 video record(s)
+- · [`GuestStream_135`](data/video/activeinferenceinstitute/GuestStream/GuestStream_135/) — 1 video record(s)
+- · [`GuestStream_136`](data/video/activeinferenceinstitute/GuestStream/GuestStream_136/) — 1 video record(s)
+- · [`GuestStream_137`](data/video/activeinferenceinstitute/GuestStream/GuestStream_137/) — 1 video record(s)
 
 ## Insights (24)
 - ✓ [`Insights_001`](data/video/activeinferenceinstitute/Insights/Insights_001/) — 1 video record(s)
@@ -388,7 +391,7 @@
 - ✓ [`OrgStream_008`](data/video/activeinferenceinstitute/OrgStream/OrgStream_008/) — 1 video record(s)
 - ✓ [`OrgStream_009`](data/video/activeinferenceinstitute/OrgStream/OrgStream_009/) — 1 video record(s)
 
-## Other (49)
+## Other (50)
 - · [`3rd_Applied_Active_Inference_Symposium_Enacting_Ecosystems`](data/video/activeinferenceinstitute/Other/3rd_Applied_Active_Inference_Symposium_Enacting_Ecosystems/) — 1 video record(s) — duplicate of `Applied Active Inference Symposium/2023 Ecosystem Symposium/Second_Interval`
 - · [`3rd_Applied_Active_Inference_Symposium_Enacting_Ecosystems_rIemcswLfGg`](data/video/activeinferenceinstitute/Other/3rd_Applied_Active_Inference_Symposium_Enacting_Ecosystems_rIemcswLfGg/) — 1 video record(s) — duplicate of `Applied Active Inference Symposium/2023 Ecosystem Symposium/First_Interval`
 - ✓ [`4th_Applied_Active_Inference_Symposium_Part_1_Nov_13_2024`](data/video/activeinferenceinstitute/Other/4th_Applied_Active_Inference_Symposium_Part_1_Nov_13_2024/) — 1 video record(s) — duplicate of `Applied Active Inference Symposium/2024/part 1`
@@ -438,6 +441,7 @@
 - ✓ [`Viet_Dung_Nguyen_Dynamic_Prior_Preference_Learning_for`](data/video/activeinferenceinstitute/Other/Viet_Dung_Nguyen_Dynamic_Prior_Preference_Learning_for/) — 1 video record(s) — duplicate of `Applied Active Inference Symposium/2024/part 1`
 - ✓ [`Welcome_to_the_Active_Inference_Institute_2024_version_1`](data/video/activeinferenceinstitute/Other/Welcome_to_the_Active_Inference_Institute_2024_version_1/) — 1 video record(s)
 - ✓ [`William_Gebhardt_An_Introduction_to_NGC_Learn_A`](data/video/activeinferenceinstitute/Other/William_Gebhardt_An_Introduction_to_NGC_Learn_A/) — 1 video record(s) — duplicate of `Applied Active Inference Symposium/2024/part 2`
+- · [`welcome-to-the-active-inference-institute-2026-channel-trail`](data/video/activeinferenceinstitute/Other/welcome-to-the-active-inference-institute-2026-channel-trail/) — 1 video record(s)
 
 ## Projects (6)
 - ✓ [`Update_2023-06-01`](data/video/activeinferenceinstitute/Projects/Blockference/Update_2023-06-01/) — 1 video record(s)
@@ -480,7 +484,7 @@
 - · [`Roundtable_2026.3`](data/video/activeinferenceinstitute/Roundtable/Roundtable_2026.3/) — 1 video record(s)
 - · [`Roundtable_2026.4`](data/video/activeinferenceinstitute/Roundtable/Roundtable_2026.4/) — 1 video record(s)
 
-## TextbookGroup (232)
+## TextbookGroup (239)
 - ✓ [`Session_001`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_001/) — 1 video record(s)
 - ✓ [`Session_003`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_003/) — 1 video record(s)
 - ✓ [`Session_004`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_004/) — 1 video record(s)
@@ -540,6 +544,13 @@
 - · [`Session_058`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_058/) — 1 video record(s)
 - · [`Session_059`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_059/) — 1 video record(s)
 - · [`Session_060`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_060/) — 1 video record(s)
+- · [`Session_061`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_061/) — 1 video record(s)
+- · [`Session_062`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_062/) — 1 video record(s)
+- · [`Session_063`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_063/) — 1 video record(s)
+- · [`Session_064`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_064/) — 1 video record(s)
+- · [`Session_065`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_065/) — 1 video record(s)
+- · [`Session_066`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_066/) — 1 video record(s)
+- · [`Session_067`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Cohort_1/Session_067/) — 1 video record(s)
 - ✓ [`Fundamentals_of_Active_Inference_Open_Source_code_available`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Fundamentals_of_Active_Inference_Open_Source_code_available/) — 1 video record(s)
 - ✓ [`Fundamentals_of_Active_Inference_Open_Source_code_available_tmqPfDfQ5-s`](data/video/activeinferenceinstitute/TextbookGroup/Namjoshi2026/Fundamentals_of_Active_Inference_Open_Source_code_available_tmqPfDfQ5-s/) — 1 video record(s)
 - ✓ [`Active_Inference_Textbook_Group_in_early_2024_Cohort_6`](data/video/activeinferenceinstitute/TextbookGroup/ParrPezzuloFriston2022/Active_Inference_Textbook_Group_in_early_2024_Cohort_6/) — 1 video record(s)
