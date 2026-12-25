@@ -49,7 +49,7 @@ Two of those arms are admitted red and must stay named as such: Research-Discove
 
 On 2026-11-12 all nine repositories carried the same `v5.0.3` pin at
 `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`. The lead pin now names
-`v6.0.0` at `574a43ed25670d52e1e6c0a8418ab25cb2f47041`. The digest
+`v6.0.0` at `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`. The digest
 below identifies its exact bytes. Each member advances in its own change
 by taking those bytes and the associated digest from the accepted lead
 revision, then running its local source and GNN conformance gates.
