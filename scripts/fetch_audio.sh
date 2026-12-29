@@ -18,7 +18,9 @@ sha_ok() {
   [ "${actual%% *}" = "$1" ]
 }
 
-tail -n +2 data/audio-manifest.tsv | grep -E -- "${1:-.}" | while IFS=$'\t' read -r asset bytes sha path; do
+# Keep the EXIT trap in the main shell. Pipeline subshells can skip it on exit.
+matches=$(tail -n +2 data/audio-manifest.tsv | grep -E -- "${1:-.}")
+while IFS=$'\t' read -r asset bytes sha path; do
   if [ -f "$path" ] && sha_ok "$sha" "$path"; then continue; fi
   directory=$(dirname "$path")
   mkdir -p "$directory"
@@ -33,4 +35,4 @@ tail -n +2 data/audio-manifest.tsv | grep -E -- "${1:-.}" | while IFS=$'\t' read
   mv "$partial" "$path" || exit $?
   trap - EXIT
   echo "fetched $path ($bytes bytes)"
-done
+done <<< "$matches"
