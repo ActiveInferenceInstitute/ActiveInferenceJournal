@@ -14,9 +14,9 @@ only by memory. Generated facts live in [`_generated/`](_generated/README.md).
 | [`OPERATIONS.md`](OPERATIONS.md) | CI workflows, the gate arms (`./run.sh`), pins, dependency updates, local validation, branch model. | hand-written |
 | [`youtube/HANDOFF.md`](youtube/HANDOFF.md) | Channel handoff, public backlog review, and channel editorial workflows. | hand-written |
 | [`m4-site-spec.md`](site/m4-site-spec.md) | Spec for the static per-item pages plus `sitemap.xml`/`robots.txt`, implemented by the Journal-Utilities builder. | hand-written |
-| [`translation-migration-map.md`](curation/translation-migration-map.md) | Item-by-item map of the legacy `Translations/` migration and the quarantined conflicts. | hand-written |
-| [`volunteer-transcript-tasks.md`](curation/volunteer-transcript-tasks.md) | Volunteer triage list of remaining translation files and conflict backlog. | hand-written |
-| [`good-first-issues-draft.md`](curation/good-first-issues-draft.md) | Ready-to-file `good-first-issue` drafts for volunteer batches. | hand-written |
+| [`translation-migration-map.md`](curation/translation-migration-map.md) | September migration history and original conflict analysis. | hand-written |
+| [`volunteer-transcript-tasks.md`](curation/volunteer-transcript-tasks.md) | Source review for the 25 tracked legacy SRTs and the separate release conflict inventory. | hand-written |
+| [`good-first-issues-draft.md`](curation/good-first-issues-draft.md) | Completion record for the ten retired I16 batches. | hand-written |
 | [`misfiling-findings.md`](curation/misfiling-findings.md) | Captions/translations misfiling dispositions. | hand-written |
 | [`AGENTS.md`](AGENTS.md) | Conventions for agents and programs operating on this repository. | hand-written |
 | [`workflows/publishing.md`](workflows/publishing.md) | Publishing group contract: members and their gate commands, the record identity schema and its canonical home, shared concerns and their owners, the member migration step. | hand-written |
@@ -27,6 +27,7 @@ only by memory. Generated facts live in [`_generated/`](_generated/README.md).
 | Document | Producer |
 | --- | --- |
 | [`gate-timings.md`](_generated/gate-timings.md) | `./run.sh bench` |
+| [`gate-measurements.json`](_generated/gate-measurements.json) | Historical after measurements, refreshed by `./run.sh bench` |
 | [`gate-baseline.json`](_generated/gate-baseline.json) | recorded once at the pre-change commit; rendered by the bench arm |
 
 ## Repository-level documents

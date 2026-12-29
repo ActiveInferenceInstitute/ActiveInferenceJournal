@@ -18,8 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import GateError  # noqa: E402
 
 ARMS: dict[str, str] = {
-    "lint": "repository invariants: action pins, pin-file schema, shipped JSON",
-    "docs": "documentation: relative links, anchors, index coverage, documented pins",
+    "lint": "workflow pins, shipped JSON and offline regression suites",
+    "docs": "links, anchors, index coverage, timing reproduction and pins",
     "identity": "publishing contract: record identity grammar and the schema digest",
     "fast": "pinned Journal-Utilities derived-index check (seconds)",
     "full": "pinned Journal-Utilities transcript + integrity gates, manifest reconciliation",
@@ -40,7 +40,8 @@ def usage() -> None:
     print(
         "\noptions: --utilities PATH  fast/full/all: snapshot a local Git object source"
         "\n         --cold            gnn/bench/all: rebuild the GNN environment"
-        "\n         --write | --check  bench only: refresh or verify the timings doc"
+        "\n         --write            bench: measure arms and update the timing receipt"
+        "\n         --render | --check bench: render or verify the existing receipt offline"
     )
 
 

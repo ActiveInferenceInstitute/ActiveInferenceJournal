@@ -1,7 +1,7 @@
 """Arm: lint - structural invariants whose violation breaks CI silently.
 
-Text- and JSON-level checks only, stdlib only: the same bytes run on a GitHub
-runner and on a laptop, with nothing to install.
+Offline checks use Python's standard library and local tools. Snapshot tests
+create disposable Git repositories and audio tests substitute local downloads.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ import json
 import re
 import sys
 
-from common import GNN_PIN, JU_PIN, ROOT, log, read_pin
+from common import GNN_PIN, JU_PIN, ROOT, log, read_pin, run as run_step
 
 WORKFLOWS = ROOT / ".github" / "workflows"
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -154,6 +154,11 @@ def check_shipped_json() -> None:
             fail(f"{path.relative_to(ROOT)}: invalid JSON ({exc})")
 
 
+def check_regressions() -> None:
+    for name in ("common_selftest", "cli_selftest", "audio_selftest", "schema_selftest"):
+        run_step(name, [sys.executable, "-B", str(ROOT / "scripts/gate" / f"{name}.py")])
+
+
 def run(argv: list[str]) -> int:
     if argv:
         raise SystemExit(f"gate: lint takes no arguments, got {argv}")
@@ -164,5 +169,6 @@ def run(argv: list[str]) -> int:
         for message in failures:
             print(f"lint: FAIL {message}", file=sys.stderr)
         return 1
-    log("lint: ok (workflow pins, pin files, shipped JSON)")
+    check_regressions()
+    log("lint: ok (workflow pins, pin files, shipped JSON, offline regressions)")
     return 0

@@ -6,10 +6,13 @@ link resolution, heading extraction and docs-index coverage use production code.
 
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+import arm_bench
 import arm_docs
 
 
@@ -43,6 +46,64 @@ class DocsTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         return path
+
+    def test_generation_is_deterministic_and_docs_rejects_drift(self) -> None:
+        document = self.docs / "timings.md"
+        receipt = self.docs / "measurements.json"
+        receipt.write_bytes(arm_bench.RECEIPT.read_bytes())
+        with patch.multiple(arm_bench, DOC=document, RECEIPT=receipt):
+            expected = arm_bench.rendered_timings()
+            self.assertEqual(expected, arm_bench.rendered_timings())
+            document.write_bytes(expected.encode())
+            self.assertIsNone(arm_bench.timing_problem())
+            for stale in (expected + "stale prose", expected.replace("s |", "0s |", 1)):
+                document.write_bytes(stale.encode())
+                arm_docs.check_timings()
+                self.assertEqual(len(arm_docs.failures), 1)
+                self.assertIn("differs from its producer", arm_docs.failures.pop())
+            document.write_bytes(expected.encode())
+            data = json.loads(receipt.read_bytes())
+            data["arms"]["docs"] += 1
+            receipt.write_text(json.dumps(data), encoding="utf-8")
+            self.assertIsNotNone(arm_bench.timing_problem())
+            receipt.write_text("{}", encoding="utf-8")
+            self.assertIn("cannot verify", arm_bench.timing_problem())
+
+    def test_bench_render_and_check_do_not_remeasure(self) -> None:
+        document = self.docs / "timings.md"
+        receipt = self.docs / "measurements.json"
+        original = arm_bench.RECEIPT.read_bytes()
+        receipt.write_bytes(original)
+        with (
+            patch.multiple(arm_bench, DOC=document, RECEIPT=receipt),
+            patch.object(arm_bench, "measure", side_effect=SystemExit("fixture failure")) as measure,
+        ):
+            self.assertEqual(arm_bench.run(["--render"]), 0)
+            self.assertEqual(arm_bench.run(["--check"]), 0)
+            measure.assert_not_called()
+            with self.assertRaisesRegex(SystemExit, "fixture failure"):
+                arm_bench.run(["--write"])
+            self.assertEqual(receipt.read_bytes(), original)
+            self.assertIsNone(arm_bench.timing_problem())
+
+    def test_new_arm_does_not_require_an_invented_measurement(self) -> None:
+        with (
+            patch.object(arm_bench, "MEASURED", [*arm_bench.MEASURED, "example"]),
+            patch.dict(arm_bench.ARMS, {"example": "fixture"}),
+        ):
+            self.assertIn("| new arm | unmeasured | `example` |", arm_bench.rendered_timings())
+
+    def test_current_lead_pin_is_checked_separately_from_history(self) -> None:
+        gnn = arm_docs.read_pin(arm_docs.GNN_PIN)
+        current = f"`{gnn['tag']}` (`{gnn['revision'][:8]}`)"
+        todo = self.document("TO-DO.md", f"Earlier commit `deadbeef`\nThe current lead pin is {current}.\n")
+        with patch.object(arm_docs, "PIN_DOCS", []):
+            arm_docs.check_documented_pins()
+            self.assertEqual(arm_docs.failures, [])
+            todo.write_text("The current lead pin is `v0.0.0` (`deadbeef`).\n", encoding="utf-8")
+            arm_docs.check_documented_pins()
+            self.assertEqual(len(arm_docs.failures), 1)
+            self.assertIn(current, arm_docs.failures[0])
 
     def test_garden_heading_and_repeated_inline_words_resolve(self) -> None:
         architecture = self.document(

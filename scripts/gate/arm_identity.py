@@ -26,6 +26,24 @@ SCHEMA = ROOT / "docs" / "workflows" / "record-identity.schema.json"
 CONTRACT = ROOT / "docs" / "workflows" / "publishing.md"
 
 
+# This is a local content pin. The immutable projected producer predates the
+# nullable metadata correction and must continue to replay its original schema.
+LEAD_SCHEMA_SHA256 = "e3c6068b72a80ed0b4551dac47a1c08bc55c0cfcbff14fd0c67d6b91c8d48600"
+
+
+def lead_profile() -> dict:
+    """Pair the corrected schema with the unchanged projected reader and tests."""
+    projected = identity_profiles.profiles()["projected"]["sha256"]
+    return {
+        "producer": "lead checkout (nullable metadata)",
+        "sha256": {
+            identity_profiles.SCHEMA: LEAD_SCHEMA_SHA256,
+            identity_profiles.CHECKER: projected[identity_profiles.CHECKER],
+            identity_profiles.SELFTEST: projected[identity_profiles.SELFTEST],
+        },
+    }
+
+
 def run(argv: list[str]) -> int:
     if argv:
         raise SystemExit(f"gate: identity takes no arguments, got {argv}")
@@ -39,14 +57,11 @@ def run(argv: list[str]) -> int:
     if problem:
         failures.append(problem)
 
-    # The checked-in current profile also works in a shallow CI checkout.
     # Historical replay is a separate, offline check using local Git objects.
     try:
-        identity_profiles.verify_copy(
-            ROOT, identity_profiles.profiles()["projected"], require_selftest=True
-        )
+        identity_profiles.verify_copy(ROOT, lead_profile(), require_selftest=True)
     except (identity_profiles.Mismatch, OSError) as exc:
-        failures.append(f"projected profile mismatch: {exc}")
+        failures.append(f"lead profile mismatch: {exc}")
 
     # Real-file corpus admission and matching/diverged artifact-copy regressions.
     failures += identity_selftest.run()

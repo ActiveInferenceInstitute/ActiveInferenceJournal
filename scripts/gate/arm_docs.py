@@ -2,8 +2,8 @@
 
 Checks that what the docs promise still exists: relative links resolve with the
 exact case GitHub serves, in-page anchors exist, every long-lived doc under
-``docs/`` is reachable from the flat index, the generated timings table covers
-every arm, and documented pin prefixes match the pin files.
+``docs/`` is reachable from the flat index, the generated timings match their
+producer, and documented pin prefixes match the pin files.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-from arm_bench import MEASURED
+import arm_bench
 from common import GNN_PIN, JU_PIN, ROOT, log, read_pin, tracked_markdown
 
 FENCE = re.compile(r"^ {0,3}(?:```|~~~)")
@@ -29,7 +29,6 @@ HEX_TOKEN = re.compile(r"\b[0-9a-f]{8,40}\b")
 
 DOCS = ROOT / "docs"
 INDEX = DOCS / "documentation-index.md"
-TIMINGS = DOCS / "_generated" / "gate-timings.md"
 PIN_DOCS = [
     DOCS / "OPERATIONS.md",
     DOCS / "documentation-index.md",
@@ -157,22 +156,25 @@ def check_docs_index() -> None:
 
 
 def check_timings() -> None:
-    if not TIMINGS.exists():
-        fail("docs/_generated/gate-timings.md is missing (run ./run.sh bench --write)")
-        return
-    table = {
-        match.group(1)
-        for match in re.finditer(r"^\|\s*`([a-z]+)`\s*\|", TIMINGS.read_text(encoding="utf-8"), re.M)
-    }
-    for arm in MEASURED:
-        if arm not in table:
-            fail(f"docs/_generated/gate-timings.md does not report arm `{arm}`")
-    for arm in sorted(table - set(MEASURED)):
-        fail(f"docs/_generated/gate-timings.md reports unknown arm `{arm}`")
+    problem = arm_bench.timing_problem()
+    if problem:
+        fail(problem)
 
 
 def check_documented_pins() -> None:
-    revisions = [read_pin(JU_PIN)["revision"], read_pin(GNN_PIN)["revision"]]
+    gnn = read_pin(GNN_PIN)
+    revisions = [read_pin(JU_PIN)["revision"], gnn["revision"]]
+    # Historical receipts and deferred branch work in TO-DO contain unrelated
+    # commit IDs. Only the current lead-pin declaration is a revision claim.
+    todo = ROOT / "TO-DO.md"
+    if todo.exists():
+        expected = f"`{gnn['tag']}` (`{gnn['revision'][:8]}`)"
+        declarations = [
+            line for line in todo.read_text(encoding="utf-8").splitlines()
+            if line.strip().startswith("The current lead pin is ")
+        ]
+        if len(declarations) != 1 or expected not in declarations[0]:
+            fail(f"TO-DO.md: expected the current lead pin {expected}")
     for path in PIN_DOCS:
         if not path.exists():
             continue

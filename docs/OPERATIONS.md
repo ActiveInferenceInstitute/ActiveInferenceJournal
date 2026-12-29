@@ -9,30 +9,46 @@ is duplicated in YAML.
 
 ```bash
 ./run.sh            # list the arms
-./run.sh lint       # workflow action pins, pin-file schemas, shipped JSON
+./run.sh lint       # workflow action pins, pin-file schemas, shipped JSON, offline regressions
 ./run.sh docs       # relative links, anchors, docs index coverage, documented pins
 ./run.sh identity   # publishing contract: record ids plus the schema digest
 ./run.sh fast       # pinned Journal-Utilities derived-index check
 ./run.sh full       # split transcripts, integrity gate, manifest reconciliation
 ./run.sh gnn        # pinned Generalized Notation Notation conformance
 ./run.sh all        # lint, docs, identity, full, gnn (fast is a subset of full)
-./run.sh bench --cold   # measure every arm, refresh docs/_generated/gate-timings.md
+./run.sh bench --check  # verify the complete timing document offline
+./run.sh bench --render # refresh its presentation using recorded measurements
+./run.sh bench --cold   # measure every arm and rebuild the GNN environment
 ```
 
 | Arm | Cost | What it proves |
 | --- | --- | --- |
-| `lint` | seconds | Every `uses:` is pinned to a 40-hex commit, every workflow declares `name`/`on`/`permissions`, the Journal-Utilities checkout takes its ref from the pin file rather than a literal SHA, both pin files match their schema, and shipped JSON parses. |
-| `docs` | seconds | Relative Markdown links, exact-case paths, anchors, docs-index reachability, timing-table coverage and documented pins; isolated real-file regressions preserve inline-code heading words and duplicate suffixes while ignoring code links, comments and fences. |
+| `lint` | seconds | Every `uses:` is pinned to a 40-hex commit, every workflow declares `name`/`on`/`permissions`, the Journal-Utilities checkout takes its ref from the pin file rather than a literal SHA, both pin files match their schema, and shipped JSON parses. Runs the offline regression suites below. |
+| `docs` | seconds | Relative Markdown links, exact-case paths, anchors, docs-index reachability, byte-for-byte timing reproduction and documented pins; isolated real-file regressions preserve inline-code heading words and duplicate suffixes while ignoring code links, comments and fences. |
 | `identity` | unmeasured for this source cohort | Contained corpus paths; schema-declared INDEX/metadata series, item, ordered parts and duplicate projection; Boolean transcript presence; session-to-part membership; local artifact digests and real-file selftests. This is not a general JSON Schema validator or live-channel check. |
 | `fast` | ~1 s | `generate_journal_indexes.py --journal . --check` against the pinned Journal-Utilities: `INDEX.json`/`INDEX.md` are not stale. |
 | `full` | ~30 s | The split-transcript check, the read-only `validate_journal.py` gate, and the manifest staleness/reconciliation report (E13). |
 | `gnn` | minutes, network | The pinned GNN parser installs at the pinned revision, reports the pinned version, and parses/type-checks every `*.gnn.md` sketch (or the pinned upstream exemplar when the repository has none). The arm accepts only a literal `True` from the type checker's three-valued sentinel (`True`/`2`/`False`) and runs its own verdict selftest so a truthiness test cannot regress. |
 
-There is no `types` arm: this repository ships no typed source. Arms are
-stdlib-only Python for the offline `lint`, `docs` and `identity` arms. `fast` and
+The offline `lint`, `docs` and `identity` arms require no Python package
+installation. `lint` uses local Git, Bash and either `sha256sum` or `shasum`.
+It runs the following suites, which can also be run individually.
+
+```bash
+python3 -B scripts/gate/common_selftest.py  # snapshot fixtures in temporary Git repositories
+python3 -B scripts/gate/cli_selftest.py     # dispatcher order, option routing and failures
+python3 -B scripts/gate/audio_selftest.py   # offline audio restore and checksum failures
+python3 -B scripts/gate/schema_selftest.py  # real nullable record, optional draft 2020-12
+```
+
+The last suite always checks required fields and type declarations. It also
+uses `jsonschema` when already installed. The snapshot and dispatcher fixtures
+do not fetch a producer or run a live ingest.
+
+There is no `types` arm because the repository ships no typed source. `fast` and
 `full` also need the pinned Journal-Utilities objects and their admitted runtime.
 `gnn` builds an isolated environment because its pinned package declares
-`requires-python >=3.11,<3.15`; provisioning requires separate authority and an
+`requires-python >=3.12,<3.15`; provisioning requires separate authority and an
 appropriate interpreter.
 
 That environment is keyed by repository, **revision** and interpreter, and the
@@ -55,19 +71,20 @@ builder and `./run.sh` use `gate`, the top-level `revision`. The weekly ingest
 workflow uses `ingest` for its enumeration and scaffold preview. Workflows
 read each revision through `python3 scripts/gate/pin.py --revision [--role ingest]`.
 
-Measured wall time per arm on this host, before and after the gate existed, is
-generated in [`_generated/gate-timings.md`](_generated/gate-timings.md).
-Those are historical measurements, not timings for the newly qualified identity
-and docs implementations. Generated timing artifacts remain unchanged until a
-separately admitted real measurement refresh.
+[Gate timings](_generated/gate-timings.md) renders the original baseline and
+the [recorded after measurements](_generated/gate-measurements.json). The
+`docs` arm and `./run.sh bench --check` compare the entire document with a fresh
+render. Use `./run.sh bench --render` after changing the presentation. Only an
+authorized `./run.sh bench` or `./run.sh bench --cold` measures all arms and
+updates the receipt. A historical duration does not predict a new run.
 
 ## Workflows
 
 | Workflow | File | Trigger | Purpose |
 | --- | --- | --- | --- |
-| Validate journal integrity | [`journal-integrity.yml`](../.github/workflows/journal-integrity.yml) | `push`, `pull_request`, `workflow_call` | `lint`, `docs`, `identity`, and `full` against the pinned Journal-Utilities. The workflow restores the raw layers before `full`, which includes `fast`. |
+| Validate journal integrity | [`journal-integrity.yml`](../.github/workflows/journal-integrity.yml) | `push`, `pull_request`, `workflow_call` | `lint`, `docs` and `identity` run offline. After restoring the raw layers, `full` runs against the pinned Journal-Utilities and includes `fast`. |
 | GNN conformance | [`gnn-conformance.yml`](../.github/workflows/gnn-conformance.yml) | `push`, `pull_request` | The `gnn-conformance` job, display name `gnn conformance (pinned)`: `./run.sh gnn`. |
-| Deploy GitHub Pages | [`deploy-pages.yml`](../.github/workflows/deploy-pages.yml) | `push` to `main` touching `data/**`, `INDEX.json`, or `.github/workflows/deploy-pages.yml`; `workflow_dispatch` | Runs the integrity gate, then builds and deploys the static site bundle. |
+| Deploy GitHub Pages | [`deploy-pages.yml`](../.github/workflows/deploy-pages.yml) | `push` to `main` touching `data/**`, `INDEX.json`, `scripts/**`, `.github/journal-utilities-pin.json`, or `.github/workflows/deploy-pages.yml`; `workflow_dispatch` | Runs the integrity gate, then builds and deploys the static site bundle. |
 | Weekly ingest | [`weekly-ingest.yml`](../.github/workflows/weekly-ingest.yml) | `workflow_dispatch` only (draft) | Secret-free channel enumeration, new-video delta, scaffold preview, reconciliation report. |
 
 ### Why GNN conformance is a separate workflow
@@ -175,6 +192,7 @@ hosted-CI or live-channel acceptance.
 - `main` (the only branch) - content without audio.
 - Audio: `<item>/audio/<name>.64k.m4a` (64 kbps) are assets of the `audio-64k` GitHub release,
   listed with checksums in `data/audio-manifest.tsv`; `scripts/fetch_audio.sh` restores them.
+  It compares the file digest from `sha256sum` or `shasum -a 256` before replacement.
 
 Audio is never committed to `main` (`.gitignore` excludes `audio/` and `*.m4a`). To add or replace
 audio, upload the file to the `audio-64k` release and add its row to `data/audio-manifest.tsv`.

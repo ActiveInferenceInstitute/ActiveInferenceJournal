@@ -1,13 +1,18 @@
-# docs/_generated - generated facts
+# Generated gate timings
 
-Machine-produced documents. **Never hand-edit**: each file names the command that
-writes it, and a check fails when the content and the producer disagree.
+Use `./run.sh bench --render` to regenerate [gate-timings.md](gate-timings.md)
+offline. Both `./run.sh docs` and `./run.sh bench --check` compare the complete
+file with the render from the current gate definitions and these inputs.
 
-| File | Producer | Contract |
-| --- | --- | --- |
-| [`gate-timings.md`](gate-timings.md) | `./run.sh bench` | Wall time per gate arm, before/after, with the arm commands and the setup costs that are not arms. |
-| [`gate-baseline.json`](../../docs/_generated/gate-baseline.json) | recorded once by hand at the pre-change commit | The "before" receipt `gate-timings.md` renders. Never re-measured, never rewritten by the bench arm. |
+| File | Origin |
+| --- | --- |
+| [gate-baseline.json](gate-baseline.json) | One-time pre-gate measurement, including setup costs. The benchmark preserves it. |
+| [gate-measurements.json](gate-measurements.json) | After measurements. The initial values, host and date were extracted from the 2026-11-12 timing page. The original cache state is unverified, so `gnn_cold_requested` is `null`. |
 
-Timings are host-specific: they are evidence for "this arm costs seconds, that one
-costs minutes", not a service-level target. The `docs` arm only checks that the
-timings table covers exactly the arms `./run.sh` exposes.
+An authorized `./run.sh bench` measures every arm and refreshes the second
+receipt and the page. `./run.sh bench --cold` also requests a GNN environment
+rebuild. That flag says nothing about the pip wheel cache. Both measurement
+commands require the full gate prerequisites and can use the network.
+
+Preserve historical measurements until a real run completes. A successful
+render check establishes consistency with the recorded inputs only.

@@ -1,7 +1,7 @@
 """Offline dispatcher regressions using real subprocess exits and real offline arms.
 
 The process fixtures exercise aggregation, not GNN or producer qualification.
-Run explicitly with the existing stdlib Python; no downloads or installations.
+Run by the lint arm or directly with stdlib Python. No downloads or installations.
 """
 
 from __future__ import annotations
@@ -66,6 +66,11 @@ def deny_acquisition(event, args):
                 raise RuntimeError("FORBIDDEN_ACQUISITION")
 sys.addaudithook(deny_acquisition)
 cli = Path(__file__).resolve().parent / "scripts/gate/cli.py"
+# The fixture exercises the real structural lint checks. Running the parent
+# suite recursively here would dispatch another copy of this fixture.
+sys.path.insert(0, str(cli.parent))
+import arm_lint
+arm_lint.check_regressions = lambda: None
 sys.argv = [str(cli), *sys.argv[1:]]
 runpy.run_path(str(cli), run_name="__main__")
 '''
@@ -172,10 +177,8 @@ class AggregateProcessTests(unittest.TestCase):
         )
         generated = self.root / "docs" / "_generated"
         generated.mkdir()
-        (generated / "gate-timings.md").write_text(
-            "\n".join(f"| `{arm}` | fixture |" for arm in ["lint", "docs", "identity", "fast", "full", "gnn"]),
-            encoding="utf-8",
-        )
+        for name in ("gate-baseline.json", "gate-measurements.json", "gate-timings.md"):
+            shutil.copy2(ROOT / "docs/_generated" / name, generated / name)
         relative = "data/video/source/Series/Item"
         record = self.root / relative
         record.mkdir(parents=True)

@@ -30,10 +30,10 @@ overhaul, cross-cutting refactors.
   interpreter, and refuses a parser whose `direct_url.json` records another
   commit — a revision bump under the unchanged tag `v5.0.3` can no longer verify
   the old parser and print the new pin. (`1976ca15`, #42)
-- ✓ **Sidecar publishing docs resolve from the repository root.**
-  `.aii/config.yaml` points at `../docs/workflows/publishing.md` and carries the
-  `docs/INTEGRATION.md` entry again, matching `.aii/docs/INTEGRATION.md` and
-  `.aii/README.md`. (`a7c80580`, #45)
+- ✓ **Sidecar documentation paths stay inside `.aii/`.** The `docs` list in
+  `.aii/config.yaml` includes `docs/INTEGRATION.md`. Commit `4ac9a089` removed
+  the external path. The [publishing contract](docs/workflows/publishing.md)
+  remains available from the main documentation index.
 - ✓ **Checked, not changed: there is no `pymdp` / `inferactively-pymdp`
   dependency here.** The only non-`data/` mentions are item titles and legacy
   translation filenames in `docs/curation/volunteer-transcript-tasks.md`,
@@ -174,10 +174,14 @@ overhaul, cross-cutting refactors.
   title-verification), 600 multi-version conflicts quarantined under
   `translations/conflicts/<series>/` with reasons in
   [`docs/curation/translation-migration-map.md`](docs/curation/translation-migration-map.md)
-  (CONFLICTS appendix), 423 machine-unresolvable files left in place for
-  volunteer triage (I16). Original paths recorded in each item's
+  (CONFLICTS appendix), 423 files initially deferred to I16. Original paths recorded in each item's
   `metadata.json` `previous_paths` (1,857 entries). Verified with
   `validate_journal.py` (PASS) after every pass. (`74aab8f4`..`e38ae28f`)
+
+- ✓ **I16 migration batches completed on 2026-11-15 and 2026-11-16.**
+  The [ten original drafts](docs/curation/good-first-issues-draft.md) are retired.
+  The December [release manifest](data/raw-layers-2026-12-09.tsv) covers lowercase
+  translations, including 600 conflict variants.
 
 ## Verification (this pass)
 
@@ -197,21 +201,17 @@ overhaul, cross-cutting refactors.
   receipts, not a fresh observation of hosted availability. Local gate evidence
   is separate and cannot establish hosted success. Owner: Institute GitHub
   organisation admin; billing administration is outside this repository.
-- **Legacy translation triage (I16).** 423 `.srt` files remain in capital-T
-  `Translations/` across 30 items, and 600 quarantined files sit under
-  `translations/conflicts/` across 44 items (counts re-derived from
-  `git ls-files`, 2026-11-12; both are listed row by row in
-  [`docs/curation/volunteer-transcript-tasks.md`](docs/curation/volunteer-transcript-tasks.md)).
-  Each remaining file needs a human to confirm its `video_id` and language
-  before the two-step `git mv` — no script can settle a guess, which is why the
-  M2 pass stopped here. Owner: volunteers, coordinated from that page.
+- **Legacy subtitle source review.** The [current triage list](docs/curation/volunteer-transcript-tasks.md)
+  covers 25 tracked `Translations/` files in three items. Verify the recording
+  and language for the 11 Education files and 14 MathStream files before any
+  generator or release change. The release-listed conflicts need separate review.
 - **Weekly public ingest.** The [YouTube handoff](docs/youtube/HANDOFF.md#review-the-public-ingest-backlog)
   documents Data API capture, public backlog review, and dry-run scaffolding on
   an approved self-hosted machine. Maintainers own credential setup, runner
   validation, weekly scheduling, and review of the first measured backlog.
   The GitHub ingest workflow remains dispatch-only.
-- **Coordinate member adoption of the Journal's GNN pin.** The lead pin advances
-  to `v5.1.0` (`75c834bd`). Each of the eight member copies moves with its
+- **Coordinate member adoption of the Journal's GNN pin.**
+  The current lead pin is `v6.0.0` (`fe5f9cc0`). Each member copy moves with its
   own conformance evidence after the lead revision is accepted. Follow the
   [Publishing contract](docs/workflows/publishing.md#the-drift-test) for the
   canonical bytes and digest. Owner: the Publishing group maintainers.
@@ -246,9 +246,8 @@ overhaul, cross-cutting refactors.
   symposium/Cohort_4) — owned by the J3/I10 captions-naming validator, see
   [`docs/curation/misfiling-findings.md`](docs/curation/misfiling-findings.md).
 - ✓ **2022 Robotics translations inside 2021 Symposium `Translations/`** —
-  verified near-duplicate second copy (22 files, diffs are re-translated
-  lines); documented rather than moved (a move would clobber or double-count);
-  to be resolved during the M2 per-series migration —
+  the September review deferred 22 near-duplicates. I16 removed those copies
+  in `b3ba791e`. See
   [`docs/curation/misfiling-findings.md`](docs/curation/misfiling-findings.md) §2.
 - ✓ **README.md** — Pages site link added.
 - ✓ **`docs/site/m4-site-spec.md`** — M4 builder spec (static
@@ -274,7 +273,6 @@ overhaul, cross-cutting refactors.
   `sitemap.xml`, `robots.txt`, one deep TextbookGroup item page and its payload,
   and asserts the item page's canonical link is server-rendered.
 - ✓ **Translations prerequisite (I4)** — the pinned builder reads both
-  `translations/` and `Translations/` (lowercase preferred), so the deploy sees
-  every item's SRT files; the M2 migration has moved 2,193 `.srt` files across
-  128 items to lowercase, with 423 files across 30 items still to migrate.
-
+  `translations/` and `Translations/` (lowercase preferred). Since the December
+  release, local availability of lowercase SRTs depends on raw-layer restoration.
+  See [current triage](docs/curation/volunteer-transcript-tasks.md).
