@@ -25,29 +25,16 @@ against the real tree. Generator-owned rewrites should consult this file.
   (only `.eng(transcribed).srt`), so the move fills the canonical item's
   YouTube-captions slot without overwriting anything.
 
-## 2. 2022 Robotics translations inside `2021 Symposium .../Translations/` — DOCUMENTED, NOT MOVED
+## 2. Robotics translations in the 2021 Symposium directory
 
-- Symptom:
-  `Applied Active Inference Symposium/2021 Symposium with Karl Friston/Translations/`
-  (capital-T, item videos `INRaCBikpso`, `X2GwqUVLlcs`, `hW9IiOujS1E` — the
-  three Prof. Karl Friston symposium parts) contains 22 files named
-  `2nd Applied Active Inference Symposium on  Robotics  ~ {1st,2nd} session.<lang>.srt`.
-  These belong to `2022 Symposium on Robotics` (videos `zm2d9o5n0PU`,
-  `dTVHHenms_Y`), which already has its own lowercase `translations/` with the
-  same 22 files.
-- Verified: every one of the 22 pairs is near-identical (cue counts equal,
-  e.g. 5638 cues for the 1st session de pair); diffs are a handful of
-  re-translated lines. The 2021 item's directory additionally holds the 33
-  genuine Friston-symposium translations (3 parts × 11 languages).
-- Why not moved: the robotics files are **not an orphaned misfiling but a
-  near-duplicate second copy**; `git mv` would either clobber the 2022 item's
-  (newer-translation) files or create a `migrate/` duplicate that the builder
-  would count twice — both regressions. The M2 translation migration
-  (`git mv Translations/ → translations/`, normalize `<video_id>.<bcp47>.srt`,
-  record `previous_paths` in `metadata.json`) is the right vehicle: during that
-  per-series PR the duplicates should be diffed once more and the loser deleted,
-  keeping the 2021 item's directory for the 33 genuine Friston files only.
-- Interim state: left untouched on `feat/m4-pages`; case-sensitivity already
-  hides the capital-T directory from the site builder (see
-  [`m4-site-spec.md`](../site/m4-site-spec.md) and handoff item I4), so the duplicates
-  are not user-visible on the site.
+The September review found 22 near-duplicates from the 2022 Robotics
+sessions under `2021 Symposium with Karl Friston/Translations/`. Cue counts
+matched, with differences in some translated lines. The review deferred the
+choice of version to the migration.
+
+On 2026-11-16, I16 commit `b3ba791e` removed the 22 misplaced copies and
+migrated the 11 Tools subtitles. The [release manifest](../../data/raw-layers-2026-12-09.tsv)
+lists 11 translations for each 2022 session (`zm2d9o5n0PU` and `dTVHHenms_Y`)
+and 11 each for the 2021 Communication and Tools recordings (`X2GwqUVLlcs`
+and `hW9IiOujS1E`). Only the 11 Education files remain in that capital-T
+directory. Their source is [still under review](volunteer-transcript-tasks.md).

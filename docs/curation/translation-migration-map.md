@@ -1,12 +1,17 @@
 # Translation migration map (M2 — J2/Y15, part 1: non-destructive)
 
+**Historical map.** The [ten I16 batches](good-first-issues-draft.md) were
+completed on 2026-11-15 and 2026-11-16. The [current triage list](volunteer-transcript-tasks.md)
+covers 25 tracked capital-T files in three items. The [release inventory](../../data/raw-layers-2026-12-09.tsv)
+covers the lowercase files, including 600 conflicts. The tables below describe
+the September passes. Their paths, proposed moves and builder observations are historical.
+
 Generated: 2026-09-23, against worktree branch `feat/m2-translations` (HEAD `d88cb2ae`).
 
 **Status: migration executed.** Part 2 (2026-09-23) moved the 1,540 verified rows;
 pass 2b (2026-09-24) resolved the 917 collapse-conflict rows (317 migrated, 600
 quarantined to `translations/conflicts/<series>/`). See "Conflict-resolution pass"
-and "CONFLICTS appendix" below. 423 files remain untouched in `Translations/`
-("REMAINING") as I16 volunteer material. Every moved file's original path is
+and "CONFLICTS appendix" below. That pass deferred 423 files to I16. Every moved file's original path is
 recorded in its item's `metadata.json` `previous_paths` (two-step
 `git mv Translations/ → translations_tmp/ → translations/`, per-series commits).
 
@@ -28,7 +33,7 @@ Post-execution state (after part 2 + pass 2b, 2026-09-24):
 | — of which talkslug-suffixed per-talk targets | 182 |
 | — of which cross-item rescues (INDEX title-verified) | 13 |
 | Files quarantined to `translations/conflicts/<series>/` | 600 |
-| Files still untouched in `Translations/` (REMAINING) | 423 (30 items) |
+| Files deferred to I16 in September | 423 (30 items) |
 | `previous_paths` entries written | 1857 |
 
 Known integration issue (builder-side, Journal-Utilities): the Pages builder
@@ -4406,11 +4411,14 @@ Each row: quarantined file (md5-prefixed under `translations/conflicts/<series>/
 - `ActInf Textbook Group ~ Cohort 1 ~ Meeting 7 (Chapter 3 pt. 2).chi(translated).chi(translated).srt` — byte-identical-extra
 
 
-## REMAINING (still not migrated)
+## Historical REMAINING appendix from September 2026
 
-423 files remain untouched at their original `Translations/` paths
-(machine-unresolvable: no verified video_id/language, unverified single-part, or
-ambiguous match). Volunteer good-first-issue material (I16).
+These 423 rows record the original uncertain matches. The issue suggestions
+and file locations below are retired. Refer to [current triage](volunteer-transcript-tasks.md)
+for unresolved cases.
+
+<details>
+<summary>Original I16 candidates before the November migrations</summary>
 
 ### `data/video/activeinferenceinstitute/Applied Active Inference Symposium/2021 Symposium with Karl Friston` — 44 remaining
 
@@ -4925,3 +4933,4 @@ ambiguous match). Volunteer good-first-issue material (I16).
 - `ActInf Textbook Group ~ Cohort 3 ~ Meeting 1 (Welcome and Onboarding).zh-Hans.srt` — stem unrelated to sole part title (unverified single-part) — good-first-issue material (I16)
 - `ActInf Textbook Group ~ Cohort 3 ~ Meeting 1 (Welcome and Onboarding).zh-Hant.srt` — stem unrelated to sole part title (unverified single-part) — good-first-issue material (I16)
 
+</details>

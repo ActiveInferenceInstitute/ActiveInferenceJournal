@@ -143,11 +143,11 @@ line per copy. `./run.sh identity` recomputes every one, so an edited artifact w
 digest fails this repository's gate:
 
 ```text
-record-identity.schema.json  e1e51b19fc3e6e90f478a0138ceef5ce53a57489573412aaf5128c933c509147
+record-identity.schema.json  e3c6068b72a80ed0b4551dac47a1c08bc55c0cfcbff14fd0c67d6b91c8d48600
 identity.py  a7258f6a92e95437091332de222066f4bdf89f78df16dc82867f29d751654100
 identity_selftest.py  8021a807d62ece306e4076ca5b418f6c11356967f553f749f80eb0be3f1577cf
-arm_docs.py  fdab3423cc0ef72f38f7f1e3037d7f71a74aa81f25a10b1adf006c73c3b816b2
-docs_selftest.py  2d5c7b24f22ad78dbd0d3d799d790909b5e519968a820f7e02756f5ad396f5d8
+arm_docs.py  70919e929cc87735fe8171e2a39c2074d16469bb47caa2d1bc61b5aa537da264
+docs_selftest.py  03ee84444a3eceb1042898f69279ea7096ae02be278227e9f15e097fba1da635
 gnn-pin.json  631d26d649fb4003600c09342897c41023081b20b61773de881c1c4dd1dc62b9
 ```
 
@@ -174,8 +174,9 @@ research corpus.
 Knowledge-Engineering's archive consumer verifies copies, not a fabricated local
 Journal corpus. Garden-of-Iris retains its own Markdown inventory, adapter and
 generated-facts check. Its direct `check_links()`/`check_docs_index()` path needs
-the selected `arm_docs.py` and existing dependencies; adopting/exposing the
-native docs arm also requires `docs_selftest.py`. Adopting the new identity
+the selected `arm_docs.py` and existing dependencies. The native docs arm
+also needs the matching `arm_bench.py`, `cli.py`, timing receipts and
+`docs_selftest.py`. Adopting the new identity
 arm/selftests requires the coherent identity module, selftest and matching
 schema. No member copies or pins are changed by lead source qualification.
 
@@ -197,8 +198,15 @@ of 100 gives no evidence that the legacy regex allows 100. Neither checker
 implements general JSON Schema validation.
 
 The lead runs `./run.sh identity` and `./run.sh docs` even on shallow clones.
-The identity arm compares the deployed trio with the projected profile and checks
-the real corpus. For an offline comparison, use the
+The identity arm checks the real corpus and pins the lead schema by content in
+[arm_identity.py](../../scripts/gate/arm_identity.py). The reader and its
+selftest still match the projected profile. The lead schema accepts JSON null
+for `category` and `episode` while retaining both required keys and the same
+`x-identity` grammar. The projected release predates this correction and keeps
+its original schema digest. Neither historical profile identifies the new lead
+bytes. A member update needs a separate immutable producer commit and review.
+
+For an offline comparison of the two historical profiles, use the
 [historical replay](../../scripts/gate/identity_profiles.py) from the lead
 checkout with both commits already present.
 
@@ -283,15 +291,27 @@ against an adversarial concurrent writer. The pinned Journal-Utilities
 agreement, canonical-video uniqueness and manifest reconciliation. Caption and
 translation filenames carry no inferred identity.
 
-## Tools this host does not have
+## Optional draft 2020-12 validation
 
-`jsonschema` is not installed on the reference host (probe 2026-11-12:
-`python3 -c "import jsonschema"` → `ModuleNotFoundError`). The gate therefore does not run
-a general JSON Schema engine: `scripts/gate/identity.py` enforces the `x-identity` block,
-which is where every rule this contract claims lives. A member that wants the full
-draft 2020-12 document validated can run
-`uv run --with jsonschema python -m jsonschema -i <file> docs/workflows/record-identity.schema.json`;
-that is an extra check, not the contract.
+The standard-library identity checker enforces the `x-identity` contract.
+The schema also declares `category` and `episode` as required properties
+whose values can each be a string or JSON null. With `jsonschema` available,
+`python3 -B scripts/gate/schema_selftest.py` validates a real record and
+checks that omitted keys and numeric values fail. To check another record
+with a local draft 2020-12 validator, run this from the repository root.
+
+```bash
+python3 -B - path/to/metadata.json <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+from jsonschema import Draft202012Validator
+
+schema = json.loads(Path("docs/workflows/record-identity.schema.json").read_bytes())
+Draft202012Validator.check_schema(schema)
+Draft202012Validator(schema).validate(json.loads(Path(sys.argv[1]).read_bytes()))
+PYTHON
+```
 
 ## Keeping this page honest
 

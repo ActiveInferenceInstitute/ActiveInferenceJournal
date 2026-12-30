@@ -14,9 +14,9 @@ materials from the Active Inference Institute video library.
 | [`OPERATIONS.md`](OPERATIONS.md) | The gate (`./run.sh` arms), the CI workflows (integrity, GNN conformance, Pages deploy, weekly ingest), pins, dependency updates, local validation, and the branch model. |
 | [`youtube/HANDOFF.md`](youtube/HANDOFF.md) | Channel handoff, public backlog review, captions, and editorial follow-through. |
 | [`m4-site-spec.md`](site/m4-site-spec.md) | Spec for the M4 static per-item pages + `sitemap.xml`/`robots.txt`, implemented by the Journal-Utilities builder. |
-| [`translation-migration-map.md`](curation/translation-migration-map.md) | Item-by-item map of the legacy `Translations/` → `translations/<video_id>.<bcp47>.srt` migration; status: executed (part 2 + pass 2b), 423 files remain in `Translations/`. |
-| [`volunteer-transcript-tasks.md`](curation/volunteer-transcript-tasks.md) | Volunteer triage list (I16): the 423 remaining translation files and the 600-file conflicts backlog, by item. |
-| [`good-first-issues-draft.md`](curation/good-first-issues-draft.md) | Ready-to-file `good-first-issue` drafts for the highest-value volunteer batches. |
+| [`translation-migration-map.md`](curation/translation-migration-map.md) | September migration history and original conflict analysis. |
+| [`volunteer-transcript-tasks.md`](curation/volunteer-transcript-tasks.md) | Source review for the 25 tracked legacy SRTs and the separate release conflict inventory. |
+| [`good-first-issues-draft.md`](curation/good-first-issues-draft.md) | Completion record for the ten retired I16 batches. |
 | [`misfiling-findings.md`](curation/misfiling-findings.md) | Captions/translations misfiling dispositions (Textbook Cohort 2 Meeting 20 SRT; 2021 Symposium `Translations/` robotics duplicates). |
 | [`AGENTS.md`](AGENTS.md) | Conventions for AI agents and programs operating on this repo. |
 | [`workflows/publishing.md`](workflows/publishing.md) | Publishing group contract: the nine member repositories and their gates, the record identity schema, each shared concern's canonical home, and the migration step. |
