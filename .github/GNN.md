@@ -2,7 +2,9 @@
 
 The conformance job is `gnn-conformance`, display name `gnn conformance (pinned)`.
 It lives in [`.github/workflows/gnn-conformance.yml`](workflows/gnn-conformance.yml)
-and runs one gate arm, `./run.sh gnn`, which is what CI runs too.
+and runs one gate arm, `./run.sh gnn`, which is what CI runs too. Pull requests
+and pushes to `main` run it only when `**.gnn.md`, `.github/gnn-pin.json`, or
+the workflow file changes.
 
 ## Pin
 

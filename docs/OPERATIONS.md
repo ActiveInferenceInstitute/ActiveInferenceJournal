@@ -82,8 +82,8 @@ updates the receipt. A historical duration does not predict a new run.
 
 | Workflow | File | Trigger | Purpose |
 | --- | --- | --- | --- |
-| Validate journal integrity | [`journal-integrity.yml`](../.github/workflows/journal-integrity.yml) | `push`, `pull_request`, `workflow_call` | `lint`, `docs` and `identity` run offline. After restoring the raw layers, `full` runs against the pinned Journal-Utilities and includes `fast`. |
-| GNN conformance | [`gnn-conformance.yml`](../.github/workflows/gnn-conformance.yml) | `push`, `pull_request` | The `gnn-conformance` job, display name `gnn conformance (pinned)`: `./run.sh gnn`. |
+| Validate journal integrity | [`journal-integrity.yml`](../.github/workflows/journal-integrity.yml) | `pull_request` touching `data/**`, `INDEX.json`, `scripts/**`, `.github/journal-utilities-pin.json`, or `.github/workflows/deploy-pages.yml` (advisory, non-required); `workflow_call` from `deploy-pages.yml` on matching `main` pushes | `lint`, `docs` and `identity` run offline. After restoring the raw layers, `full` runs against the pinned Journal-Utilities and includes `fast`. There is no `push` trigger, so `main` pushes run the gate once through the deploy workflow. |
+| GNN conformance | [`gnn-conformance.yml`](../.github/workflows/gnn-conformance.yml) | `pull_request` and `push` to `main` touching `**.gnn.md`, `.github/gnn-pin.json`, or `.github/workflows/gnn-conformance.yml` | The `gnn-conformance` job, display name `gnn conformance (pinned)`: `./run.sh gnn`. |
 | Deploy GitHub Pages | [`deploy-pages.yml`](../.github/workflows/deploy-pages.yml) | `push` to `main` touching `data/**`, `INDEX.json`, `scripts/**`, `.github/journal-utilities-pin.json`, or `.github/workflows/deploy-pages.yml`; `workflow_dispatch` | Runs the integrity gate, then builds and deploys the static site bundle. |
 | Weekly ingest | [`weekly-ingest.yml`](../.github/workflows/weekly-ingest.yml) | `workflow_dispatch` only (draft) | Secret-free channel enumeration, new-video delta, scaffold preview, reconciliation report. |
 
