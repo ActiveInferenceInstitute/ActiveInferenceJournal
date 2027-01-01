@@ -8,8 +8,8 @@ conformance record, and Dependabot settings. The workflows are described in
 
 | File | Purpose |
 | --- | --- |
-| [`workflows/journal-integrity.yml`](workflows/journal-integrity.yml) | Runs the `lint`, `docs`, and `identity` arms, restores the release-hosted raw layers, and runs `full`, which includes the `fast` checks. Also callable via `workflow_call`. |
-| [`workflows/gnn-conformance.yml`](workflows/gnn-conformance.yml) | Job `gnn-conformance`, display name `gnn conformance (pinned)`: runs `./run.sh gnn`. Separate from the deploy path because it installs a package from git. |
+| [`workflows/journal-integrity.yml`](workflows/journal-integrity.yml) | Runs the `lint`, `docs`, and `identity` arms, restores the release-hosted raw layers, and runs `full`, which includes the `fast` checks. Runs on path-filtered `pull_request` as an advisory, non-required check; also callable via `workflow_call` from the deploy workflow. No `push` trigger, so main pushes do not double-run it. |
+| [`workflows/gnn-conformance.yml`](workflows/gnn-conformance.yml) | Job `gnn-conformance`, display name `gnn conformance (pinned)`: runs `./run.sh gnn` on path-filtered `pull_request` and `push` to `main` when GNN spec or pin files change. Separate from the deploy path because it installs a package from git. |
 | [`workflows/deploy-pages.yml`](workflows/deploy-pages.yml) | Runs the integrity gate, then builds and deploys the static Pages bundle with the pinned Journal-Utilities builder and smoke-tests the deployed URLs. |
 | [`workflows/weekly-ingest.yml`](workflows/weekly-ingest.yml) | Dispatch-only draft: secret-free channel enumeration, new-video delta, scaffold preview and reconciliation report. |
 | [`GNN.md`](GNN.md) | What the pinned GNN conformance job parses, and how it picks sketches or the exemplar. |
