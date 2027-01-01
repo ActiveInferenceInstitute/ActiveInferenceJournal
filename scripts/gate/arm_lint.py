@@ -10,7 +10,8 @@ import json
 import re
 import sys
 
-from common import GNN_PIN, JU_PIN, ROOT, log, read_pin, run as run_step
+from common import GNN_PIN, JU_PIN, ROOT, log, read_pin
+from common import run as run_step
 
 WORKFLOWS = ROOT / ".github" / "workflows"
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
