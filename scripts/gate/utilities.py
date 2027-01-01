@@ -14,7 +14,7 @@ import os
 import re
 from pathlib import Path
 
-from common import GateError, ROOT, cache_dir, journal_utilities, log, run
+from common import ROOT, GateError, cache_dir, journal_utilities, log, run
 
 
 def _session_paths() -> set[str]:

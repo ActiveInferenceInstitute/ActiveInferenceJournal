@@ -16,7 +16,15 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-from common import GNN_PIN, GNN_PYTHON_RANGE, ROOT, cache_dir, find_python, log, read_pin
+from common import (
+    GNN_PIN,
+    GNN_PYTHON_RANGE,
+    ROOT,
+    cache_dir,
+    find_python,
+    log,
+    read_pin,
+)
 
 RUNTIME_DEPS = ["defusedxml", "psutil", "pyyaml"]
 
